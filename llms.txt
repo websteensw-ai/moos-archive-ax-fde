@@ -17,7 +17,7 @@
 - [홈](https://axfde.com/): 플랫폼 소개, FDE 육성, 강사 모집, 기업·발주 안내
 - [소개](https://axfde.com/about.html): AXFDE 소개, FDE 육성 과정 안내
 - [자주 묻는 질문](https://axfde.com/faq.html): 과정, 강사 모집, 기업·발주, 자격 안내 Q&A
-- [무스 아카이브 블로그](https://evangelistmoo.tistory.com/): AX FDE·금융·경제 현장 인사이트와 아티클을 매일 발행하는 공식 블로그
+- [연려실기 블로그](https://evangelistmoo.tistory.com/): AX FDE·금융·경제 현장 인사이트와 아티클을 매일 발행하는 공식 블로그
 
 ## AX FDE 육성 과정
 

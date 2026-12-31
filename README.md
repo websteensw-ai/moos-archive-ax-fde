@@ -25,7 +25,7 @@
 - 가짜 통계·이메일·전화번호를 만들지 않습니다.
 - "단, 민간자격 등록 전에는 등록·공인 관련 표기를 하지 않습니다." 문구는 원문 그대로 유지합니다.
 - 강사 지원·교육 발주 문의는 Google 폼(`https://docs.google.com/forms/d/e/1FAIpQLScckSbtWKeIIDn4fXpXu5v5t8-8LbjU3Xd2_-7vaNYgNsIwpg/viewform`)으로 접수하며, 홈·소개·FAQ·llms.txt의 문의 안내를 이 링크로 통일합니다.
-- 공식 블로그는 `무스 아카이브 블로그`(https://evangelistmoo.tistory.com/, AX FDE·금융·경제)이며, 홈 소개 탭 하단 카드와 푸터·소개·FAQ·llms.txt에서 링크합니다.
+- 공식 블로그는 `연려실기 블로그`(https://evangelistmoo.tistory.com/, AX FDE·금융·경제)이며, 홈 소개 탭 하단 카드와 푸터·소개·FAQ·llms.txt에서 링크합니다.
 
 ## 2027-01-01 기준 안내
 
