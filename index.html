@@ -606,21 +606,6 @@ svg{display:block;max-width:100%}
 .foot-meta{font-size:13px;color:var(--muted);line-height:1.6;font-variant-numeric:tabular-nums}
 .foot-fine{font-size:12.5px;color:var(--muted);line-height:1.6}
 
-/* ---------- external web: inquiry toast ---------- */
-.moos-toast{
-  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));
-  transform:translate(-50%,16px);z-index:999;
-  max-width:min(92vw,520px);padding:14px 18px;border-radius:14px;
-  background:var(--ink);color:var(--on-ink);border:1.5px solid var(--ink);
-  box-shadow:4px 4px 0 var(--hard);
-  font-size:14.5px;font-weight:700;line-height:1.4;text-align:center;
-  opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .18s ease-out,transform .18s ease-out,visibility .18s;
-}
-.moos-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-@media (prefers-reduced-motion: reduce){
-  .moos-toast{transition:none}
-}
 </style>
 </head>
 <body>
@@ -1523,7 +1508,7 @@ svg{display:block;max-width:100%}
         </div>
 
         <div>
-          <button type="button" class="btn btn-line" data-inquiry="지원 문의">지원 문의 초안 요청하기 →</button>
+          <a class="btn btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLScckSbtWKeIIDn4fXpXu5v5t8-8LbjU3Xd2_-7vaNYgNsIwpg/viewform" target="_blank" rel="noopener noreferrer">강사 지원·문의 접수 (Google 폼) ↗</a>
         </div>
       </div>
     </section>
@@ -1650,9 +1635,9 @@ svg{display:block;max-width:100%}
     <div class="big-cta">
       <div>
         <h3>교육 발주·협력 문의</h3>
-        <p>강사 지원이나 기업 협업 문의 초안을 무스 아카이브 × AX FDE 맥락에 맞춰 바로 만들어 드립니다.</p>
+        <p>강사 지원이나 기업·기관 AX 교육/FDE 발주 문의는 Google 폼으로 접수합니다. 확인 후 회신드립니다.</p>
       </div>
-      <button type="button" class="btn btn-lime" data-inquiry="문의">문의 초안 요청하기 →</button>
+      <a class="btn btn-lime" href="https://docs.google.com/forms/d/e/1FAIpQLScckSbtWKeIIDn4fXpXu5v5t8-8LbjU3Xd2_-7vaNYgNsIwpg/viewform" target="_blank" rel="noopener noreferrer">교육·FDE 발주 문의 (Google 폼) ↗</a>
     </div>
 
   </div>
@@ -1991,29 +1976,6 @@ svg{display:block;max-width:100%}
     b.addEventListener('click', function(){ applyPoolFilter(b.getAttribute('data-pool-filter'), true); });
   });
   applyPoolFilter(ssGet(POOL_KEY) || 'all', false);
-})();
-</script>
-<script>
-(function(){
-  'use strict';
-  var toast = document.createElement('div');
-  toast.className = 'moos-toast';
-  toast.setAttribute('role','status');
-  toast.setAttribute('aria-live','polite');
-  document.body.appendChild(toast);
-  var timer = null;
-  function showToast(msg){
-    toast.textContent = msg;
-    toast.classList.add('show');
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
-  }
-  var buttons = document.querySelectorAll('[data-inquiry]');
-  for (var i = 0; i < buttons.length; i++){
-    buttons[i].addEventListener('click', function(){
-      showToast('문의 채널(이메일·구글폼 등) 연결 준비 중입니다.');
-    });
-  }
 })();
 </script>
 </body>
