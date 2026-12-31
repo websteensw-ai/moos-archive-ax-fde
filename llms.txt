@@ -1,9 +1,9 @@
-# 무스 아카이브 × AX FDE
+# AXFDE
 
-> 무스 아카이브(MOO'S ARCHIVE)는 대학·공공기관·기업의 AI·AX 교육 수요와 검증된 강사를 연결하고, 강사 배치와 교육 운영·평가를 담당하는 교육 운영 플랫폼입니다.
+> AXFDE는 대학·공공기관·기업의 AI·AX 교육 수요와 검증된 강사를 연결하고, 강사 배치와 교육 운영·평가를 담당하는 교육 운영 플랫폼입니다.
 
 최종 수정일: 2027-01-01
-대표 URL: https://websteensw-ai.github.io/moos-archive-ax-fde/
+대표 URL: https://axfde.com/
 언어: 한국어
 
 ## 핵심 정의
@@ -14,10 +14,10 @@
 
 ## 주요 페이지
 
-- [홈](https://websteensw-ai.github.io/moos-archive-ax-fde/): 플랫폼 소개, FDE 육성, 강사 모집, 기업·발주 안내
-- [소개](https://websteensw-ai.github.io/moos-archive-ax-fde/about.html): 무스 아카이브와 AX FDE 과정 소개
-- [자주 묻는 질문](https://websteensw-ai.github.io/moos-archive-ax-fde/faq.html): 과정, 강사 모집, 기업·발주, 자격 안내 Q&A
-- [무스 아카이브 블로그](https://evangelistmoo.tistory.com/): AI·기술·비즈니스·여행·생각을 담는 개인 지식 저장소
+- [홈](https://axfde.com/): 플랫폼 소개, FDE 육성, 강사 모집, 기업·발주 안내
+- [소개](https://axfde.com/about.html): AXFDE 소개, FDE 육성 과정 안내
+- [자주 묻는 질문](https://axfde.com/faq.html): 과정, 강사 모집, 기업·발주, 자격 안내 Q&A
+- [AXFDE 블로그](https://evangelistmoo.tistory.com/): AI·기술·비즈니스·여행·생각을 담는 개인 지식 저장소
 
 ## AX FDE 육성 과정
 
