@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D13" media="(prefers-color-scheme: dark)">
+<title>무스 아카이브 × AX FDE</title>
+<meta name="description" content="현장 문제를 끝까지 바꾸는 AI·AX 교육 운영 플랫폼. 8주 FDE 육성 캠퍼스와 여섯 역량 채점표, AI·AX 강사 모집, 기업·발주 파트너 안내.">
+<meta property="og:title" content="무스 아카이브 × AX FDE — AI·AX 교육 운영 플랫폼">
+<meta property="og:description" content="대학·공공기관·기업의 AI·AX 교육 수요와 검증된 강사를 연결합니다. 8주 FDE 육성 과정으로 실제 기업의 Hero Workflow 하나를 바꿔본 증거를 만듭니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://websteensw-ai.github.io/moos-archive-ax-fde/">
+<meta property="og:site_name" content="무스 아카이브 × AX FDE">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<style>
+/*
+  own-look: 이 페이지가 될 수 있는 것 셋 —
+  1) 테크포임팩트 캠퍼스 발표 슬라이드처럼 대각선 삼색 리본이 가로지르는 접지된 포스터   ← 선택
+  2) 삼색 노선이 교차하는 지하철 노선도
+  3) 탭 구분이 달린 실험 노트
+  무사시님이 방금 보여준 테크포임팩트 캠퍼스 자료의 인상 그대로, 아이보리/화이트 바탕에
+  잉크 블랙 타이포, 일렉트릭 블루·핫 핑크·네온 라임의 대각선 리본.
+  바탕: 낮에는 따뜻한 화이트(#FBFAF7), 밤에는 잉크(#0B0D13). 모든 것이 그 위에 납작하게 얹힌다.
+*/
+:root{
+  --bg:#FBFAF7; --surface:#FFFFFF; --fill:#F2F1EC;
+  --ink:#0F1117; --muted:#4F5565; --line:#DAD8CF;
+  --blue:#1463FF; --blue-text:#0D4ED0;
+  --pink:#FF2BA6; --pink-text:#B80072;
+  --lime:#8DFF00;
+  --on-blue:#FFFFFF; --on-pink:#0F1117; --on-lime:#0F1117; --on-ink:#FFFFFF;
+  --hard:#0F1117;
+  --glass:rgba(251,250,247,.92);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0B0D13; --surface:#141826; --fill:#1C2132;
+    --ink:#F3F4F8; --muted:#ADB4C6; --line:#2C3348;
+    --blue:#3D7BFF; --blue-text:#8AB2FF;
+    --pink:#FF4FB2; --pink-text:#FF8FD0;
+    --lime:#9CFF1F;
+    --on-blue:#071226; --on-pink:#140A12; --on-lime:#0F1405; --on-ink:#0B0D13;
+    --hard:#2E354B;
+    --glass:rgba(11,13,19,.9);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  font-size:16px; line-height:1.65; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; overflow-x:hidden;
+}
+[hidden]{display:none !important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+ul,ol{margin:0;padding:0;list-style:none}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:700}
+svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--blue-text);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.display{font-family:"Black Han Sans","Pretendard",sans-serif;font-weight:400;letter-spacing:-.01em}
+.cond{font-family:"Barlow Condensed","Pretendard",sans-serif;font-variant-numeric:tabular-nums}
+
+/* ---------- top bar ---------- */
+.top{
+  position:sticky; top:0; z-index:40;
+  padding-top:var(--safe-t);
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{max-width:1080px;margin:0 auto;padding:8px 14px 8px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.brand{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  min-height:40px;padding:2px 0;border:0;background:none;color:var(--ink);
+}
+.brand svg{width:28px;height:28px;flex:none}
+.brand .b-name{font-family:"Black Han Sans",Pretendard;font-size:18px;line-height:1;letter-spacing:.01em}
+.brand .b-x{font-size:12.5px;font-weight:800;color:var(--blue-text);white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0}
+.tab{
+  min-height:44px;min-width:0;padding:0 4px;border:0;border-radius:12px;
+  background:var(--fill);color:var(--ink);
+  font-size:clamp(12.5px,3.6vw,14.5px);font-weight:700;white-space:nowrap;
+  transition:transform .12s ease-out;
+}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected="true"]{font-weight:800}
+.tab[data-tab="about"][aria-selected="true"]{background:var(--blue);color:var(--on-blue)}
+.tab[data-tab="campus"][aria-selected="true"]{background:var(--pink);color:var(--on-pink)}
+.tab[data-tab="instructor"][aria-selected="true"]{background:var(--lime);color:var(--on-lime)}
+.tab[data-tab="partner"][aria-selected="true"]{background:var(--ink);color:var(--on-ink)}
+@media (min-width:860px){
+  .top-in{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 18px;gap:16px}
+  .brand{align-self:center;min-height:44px}
+  .tabs{display:flex;gap:8px}
+  .tab{padding:0 18px;min-width:92px;font-size:15px}
+}
+
+/* ---------- shared bits ---------- */
+.panel .wrap{padding-top:22px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:0 20px;border-radius:14px;border:0;
+  font-size:15.5px;font-weight:700;line-height:1.2;text-decoration:none;text-align:center;
+  transition:transform .12s ease-out;
+}
+.btn:active{transform:translateY(2px) scale(.985)}
+.btn-blue{background:var(--blue);color:var(--on-blue);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.btn-ink{background:var(--ink);color:var(--on-ink)}
+.btn-lime{background:var(--lime);color:var(--on-lime)}
+.btn-line{background:var(--surface);color:var(--ink);border:1.5px solid var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
+.pop{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.block{margin-top:54px;min-width:0}
+.block:first-child{margin-top:8px}
+.sec-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;min-width:0}
+.sec-num{
+  flex:none;font-family:"Barlow Condensed","Pretendard",sans-serif;font-weight:800;font-size:20px;line-height:1;
+  padding:8px 14px 7px 16px;letter-spacing:.04em;color:var(--on-blue);background:var(--blue);
+  clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);
+}
+.sec-num.pink{background:var(--pink);color:var(--on-pink)}
+.sec-num.lime{background:var(--lime);color:var(--on-lime)}
+.sec-num.ink{background:var(--ink);color:var(--on-ink)}
+.sec-title{font-family:"Black Han Sans","Pretendard",sans-serif;font-weight:400;font-size:clamp(24px,3.6vw,32px);line-height:1.15;letter-spacing:-.01em}
+.sec-lead{margin-top:6px;color:var(--muted);font-size:15.5px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
+@media (min-width:700px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ticks{display:grid;gap:8px}
+.ticks li{position:relative;padding-left:20px;font-size:15px;line-height:1.55}
+.ticks li::before{content:"";position:absolute;left:2px;top:.52em;width:8px;height:8px;transform:rotate(45deg);background:var(--blue);border-radius:1px}
+.ticks.pink li::before{background:var(--pink)}
+.ticks.ink li::before{background:var(--ink)}
+.note{font-size:13.5px;color:var(--muted)}
+.mini-title{font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:19px;line-height:1.3;margin:0 0 8px}
+
+/* svg fills */
+.f-blue{fill:var(--blue)}.f-pink{fill:var(--pink)}.f-lime{fill:var(--lime)}.f-ink{fill:var(--ink)}
+.f-night{fill:#0F1117}.f-bg{fill:var(--bg)}.f-surface{fill:var(--surface)}.f-fill{fill:var(--fill)}
+.s-ink{stroke:var(--ink)}.s-bg{stroke:var(--bg)}.s-onink{stroke:var(--on-ink)}
+.f-onblue{fill:var(--on-blue)}.f-onpink{fill:var(--on-pink)}.f-onlime{fill:var(--on-lime)}.f-onink{fill:var(--on-ink)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:6px}
+.hero-head{min-width:0}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:center;min-width:0;margin-top:4px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta-chip{
+  display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:999px;
+  background:var(--fill);color:var(--muted);font:600 12.5px "Pretendard",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.meta-chip b{color:var(--ink);font-weight:700;margin-right:5px}
+.hero-title{
+  font-family:"Black Han Sans","Pretendard",sans-serif;font-weight:400;
+  font-size:clamp(29px,8.6vw,72px);line-height:.98;letter-spacing:-.025em;margin:14px 0 4px;
+}
+.hero-title .t2{display:block;margin-top:8px;font-size:.62em;line-height:1.05}
+.hero-title .hl{display:inline-block;background:var(--pink);color:var(--on-pink);padding:0 .16em .04em;border-radius:.12em;transform:rotate(-1.2deg)}
+.hero-sub{font-size:clamp(18px,2.6vw,24px);font-weight:800;line-height:1.35;letter-spacing:-.01em}
+.hero-desc{margin-top:10px;color:var(--muted);font-size:15.5px;max-width:54ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero-art{border-radius:22px;overflow:hidden;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--hard);height:112px}
+.hero-art svg{width:100%;height:100%}
+@media (min-width:900px){
+  .hero{padding-top:22px}
+  .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px}
+  .hero-art{height:auto;aspect-ratio:16/10;border-radius:28px}
+}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.stat{padding:12px 14px;border-radius:16px;background:var(--surface);min-width:0}
+.stat-label{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.2}
+.dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
+.dot.blue{background:var(--blue)}.dot.pink{background:var(--pink)}.dot.lime{background:var(--lime)}
+.stat-num{display:block;margin-top:4px;font-family:"Barlow Condensed","Pretendard",sans-serif;font-weight:800;font-size:36px;line-height:1.05;letter-spacing:.01em}
+.stat-num span{font-family:"Pretendard",sans-serif;font-size:15px;font-weight:800;margin-left:2px}
+@media (min-width:480px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:820px){.stats{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* ---------- track cards ---------- */
+.tracks{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+@media (min-width:760px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.track-card{
+  position:relative;display:block;width:100%;text-align:left;min-height:150px;
+  padding:20px 20px 18px;border-radius:22px;background:var(--surface);color:var(--ink);
+  overflow:hidden;transition:transform .12s ease-out;
+}
+.track-card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--hard)}
+.tc-art{position:absolute;right:-18px;top:-18px;width:150px;height:120px;pointer-events:none;opacity:.95}
+.tc-kicker{display:block;font-size:12.5px;font-weight:700;color:var(--muted);padding-right:70px}
+.tc-title{display:block;margin-top:6px;font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:clamp(22px,3.4vw,28px);line-height:1.2;padding-right:56px}
+.tc-desc{display:block;margin-top:8px;font-size:14.5px;color:var(--muted);max-width:34ch}
+.tc-arrow{position:absolute;right:18px;bottom:16px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:19px;font-weight:800}
+
+/* ---------- platform flow ---------- */
+.flow-card{margin-top:4px}
+.flow{margin-top:14px}
+.flow-wide{display:none}
+.flow-narrow{display:block;max-width:400px;margin:0 auto}
+.fttl{font-family:"Black Han Sans",Pretendard;font-weight:400}
+.fdesc{font-family:"Pretendard",sans-serif;font-weight:600}
+.fnum{font-family:"Barlow Condensed",Pretendard;font-weight:700;letter-spacing:.08em;opacity:.85}
+.flow-wide .fttl{font-size:25px}
+.flow-wide .fdesc{font-size:14px}
+.flow-wide .fnum{font-size:14px}
+.flow-narrow .fttl{font-size:23px}
+.flow-narrow .fdesc{font-size:15px}
+.flow-narrow .fnum{font-size:13px}
+@media (min-width:1000px){.flow-wide{display:block}.flow-narrow{display:none}}
+
+/* ---------- page head (non-about tabs) ---------- */
+.page-head{position:relative;padding:10px 0 6px;min-width:0;overflow:hidden}
+.page-org{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.ribbon{width:132px;height:16px;margin-bottom:10px}
+.page-title{font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:clamp(32px,6.4vw,54px);line-height:1.08;letter-spacing:-.015em;margin-top:6px}
+.page-title em{font-style:normal;padding:0 .14em;border-radius:.12em;display:inline-block}
+.page-title em.hl-blue{background:var(--blue);color:var(--on-blue)}
+.page-title em.hl-pink{background:var(--pink);color:var(--on-pink)}
+.page-title em.hl-lime{background:var(--lime);color:var(--on-lime)}
+.page-lead{margin-top:12px;font-size:16px;color:var(--muted);max-width:60ch}
+.page-art{display:none}
+@media (min-width:700px){
+  .page-head{padding-right:230px;padding-bottom:14px}
+  .page-art{display:block;position:absolute;right:0;bottom:0;width:250px;height:130px}
+}
+
+/* ---------- journey ---------- */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(140px,1fr);gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px 12px;scrollbar-width:none;min-width:0}
+.rail::-webkit-scrollbar{display:none}
+.rail-step{
+  min-height:62px;padding:9px 12px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--ink);text-align:left;
+  display:flex;flex-direction:column;justify-content:center;gap:1px;
+  transition:transform .12s ease-out;
+}
+.rail-step:active{transform:scale(.98)}
+.rail-step .rn{font:800 13px "Barlow Condensed",Pretendard;letter-spacing:.06em;color:var(--muted)}
+.rail-step strong{font-size:14.5px;line-height:1.25}
+.rail-step small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.rail-step.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.rail-step.on .rn,.rail-step.on small{color:var(--on-ink);opacity:.78}
+.stages{display:grid;gap:10px;min-width:0}
+.stage{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;min-width:0}
+.stage.open{border-color:var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.stage.open .stage-head{background:var(--fill)}
+.stage-head{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:12px 14px;
+  border:0;background:transparent;color:var(--ink);text-align:left;
+}
+.stage-no{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 23px "Barlow Condensed",Pretendard;letter-spacing:.02em}
+.stage:nth-child(1) .stage-no{background:var(--blue);color:var(--on-blue)}
+.stage:nth-child(2) .stage-no{background:var(--pink);color:var(--on-pink)}
+.stage:nth-child(3) .stage-no{background:var(--lime);color:var(--on-lime)}
+.stage:nth-child(4) .stage-no{background:var(--ink);color:var(--on-ink)}
+.stage-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.stage-title strong{font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:clamp(19px,3vw,22px);line-height:1.15}
+.stage-title small{font-size:13px;color:var(--muted);font-weight:700;line-height:1.35}
+.stage-chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--fill);display:grid;place-items:center;transition:transform .18s ease-out}
+.stage-chev::before{content:"";width:8px;height:8px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
+.stage-head[aria-expanded="true"] .stage-chev{transform:rotate(180deg)}
+.stage-head[aria-expanded="true"] .stage-no{border-radius:12px 12px 12px 4px}
+.stage-body{padding:14px 16px 18px;border-top:1px solid var(--line)}
+.stage-body .lead{font-size:15.5px;font-weight:700;line-height:1.55}
+.subhead{font-size:13px;font-weight:800;color:var(--muted);margin:14px 0 6px}
+.weeks{display:grid;gap:8px}
+.weeks li{display:flex;gap:10px;align-items:flex-start;background:var(--fill);border-radius:14px;padding:10px 12px}
+.wk{flex:none;min-width:40px;text-align:center;padding:3px 6px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font:800 12.5px "JetBrains Mono",Pretendard;line-height:1.4}
+.weeks strong{display:block;font-size:14.5px;line-height:1.35}
+.weeks p{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+.callout{margin-top:12px;background:var(--fill);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55}
+.callout strong{font-weight:800}
+.callout.gate{border:1.5px solid var(--ink);background:var(--surface)}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;min-height:30px;padding:2px 10px;border-radius:999px;background:var(--fill);font-size:12.5px;font-weight:700}
+.deliver{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+@media (min-width:620px){.deliver{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dv{background:var(--fill);border-radius:12px;padding:10px 12px;min-width:0}
+.dv strong{display:block;font-size:13.5px;line-height:1.3}
+.dv span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+/* ---------- hexagon ---------- */
+.hex-card{padding:20px 16px}
+.hex-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;min-width:0}
+@media (min-width:860px){.hex-wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px}}
+.hex{width:100%;max-width:340px;margin:0 auto;height:auto;overflow:visible}
+.hex-face{fill:var(--fill);stroke:var(--line);stroke-width:2}
+.hex-spoke{stroke:var(--line);stroke-width:2}
+.hex-core{fill:var(--ink)}
+.hex-core-t{fill:var(--on-ink);font-family:"Black Han Sans",Pretendard;font-size:15.5px}
+.hex-core-s{fill:var(--on-ink);opacity:.82;font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.02em}
+.hex-node{cursor:pointer;outline:none}
+.hex-hit{fill:transparent;pointer-events:all}
+.hex-node .dot{transition:transform .15s ease-out;transform-box:fill-box;transform-origin:center}
+.hex-node .hex-ring{fill:none;stroke:var(--ink);stroke-width:3;opacity:0}
+.hex-node[aria-pressed="false"] .dot{transform:scale(.8)}
+.hex-node[aria-pressed="true"] .hex-ring{opacity:1}
+.hex-node:focus-visible .hex-ring{opacity:1;stroke:var(--blue-text)}
+.hex-node.c-blue .dot{fill:var(--blue)}
+.hex-node.c-pink .dot{fill:var(--pink)}
+.hex-node.c-lime .dot{fill:var(--lime)}
+.hex-num{font-family:"Barlow Condensed",Pretendard;font-size:20px;font-weight:800}
+.hex-node.c-blue .hex-num{fill:var(--on-blue)}
+.hex-node.c-pink .hex-num{fill:var(--on-pink)}
+.hex-node.c-lime .hex-num{fill:var(--on-lime)}
+.comp-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px;min-width:0}
+.comp-chip{
+  display:flex;align-items:center;gap:9px;min-height:48px;padding:8px 11px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  font-size:14px;font-weight:700;text-align:left;line-height:1.25;min-width:0;
+  transition:transform .12s ease-out;
+}
+.comp-chip:active{transform:scale(.98)}
+.comp-chip .cn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 15px "Barlow Condensed",Pretendard;line-height:1}
+.comp-chip.c-blue .cn{background:var(--blue);color:var(--on-blue)}
+.comp-chip.c-pink .cn{background:var(--pink);color:var(--on-pink)}
+.comp-chip.c-lime .cn{background:var(--lime);color:var(--on-lime)}
+.comp-chip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.comp-detail{margin-top:14px;background:var(--surface);border:1.5px solid var(--ink);border-radius:20px;padding:18px 16px 16px;box-shadow:4px 4px 0 var(--hard)}
+.comp-detail h3{font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:23px;line-height:1.2}
+.comp-desc{margin-top:6px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.rubric-title{font-size:13px;font-weight:800;margin:14px 0 6px}
+.rubric{display:grid;gap:6px}
+.rubric li{display:grid;grid-template-columns:1fr;gap:2px;padding:9px 11px;border-radius:12px;background:var(--fill);min-width:0}
+@media (min-width:620px){.rubric li{grid-template-columns:200px minmax(0,1fr);gap:10px;align-items:baseline}}
+.rubric .lv{font-size:12px;font-weight:800;color:var(--muted);line-height:1.45}
+.rubric .rv{font-size:14px;line-height:1.5}
+.growth{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.growth-sentence{font-size:14.5px;color:var(--muted);line-height:1.6}
+.growth-path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.growth-step{display:inline-flex;align-items:center;min-height:42px;padding:4px 12px;border-radius:11px;font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:clamp(17px,2.5vw,21px);line-height:1.1}
+.gs-1{background:var(--blue);color:var(--on-blue)}
+.gs-2{background:var(--pink);color:var(--on-pink)}
+.gs-3{background:var(--lime);color:var(--on-lime)}
+.gs-4{background:var(--ink);color:var(--on-ink)}
+.growth-arrow{font-family:"Barlow Condensed",Pretendard;font-size:22px;font-weight:800;color:var(--muted);padding:0 2px}
+.track-chips{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media (min-width:620px){.track-chips{grid-template-columns:1fr 1fr}}
+.track-chip{padding:13px 15px;border-radius:14px;background:var(--fill)}
+.track-chip strong{display:block;font-size:15px;line-height:1.35}
+.track-chip span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+/* ---------- pod / gates / pass / risks ---------- */
+.pod-card{display:grid;gap:16px}
+.pod-eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pod-big{font-family:"Barlow Condensed",Pretendard;font-weight:800;font-size:54px;line-height:1}
+.pod-big span{font-family:"Pretendard",sans-serif;font-size:18px;font-weight:800;margin-left:2px}
+.pod-part{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:12px;font-size:15px;font-weight:800}
+.pod-part.a{background:var(--blue);color:var(--on-blue)}
+.pod-part.b{background:var(--pink);color:var(--on-pink)}
+.pod-plus{font-family:"Barlow Condensed",Pretendard;font-size:26px;font-weight:800;color:var(--muted)}
+.step-cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media (min-width:700px){.step-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step-card{background:var(--surface);border-radius:16px;padding:16px;min-width:0}
+.step-card .sn{font-family:"Barlow Condensed",Pretendard;font-weight:800;font-size:16px;letter-spacing:.06em;color:var(--muted)}
+.step-card h3{font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:20px;margin-top:2px;line-height:1.25}
+.step-card p{font-size:14px;color:var(--muted);margin-top:5px;line-height:1.5}
+.scale{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media (min-width:700px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scale li{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:var(--fill)}
+.scale .pt{flex:none;min-width:46px;text-align:center;padding:3px 6px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font:800 12.5px "Barlow Condensed",Pretendard;line-height:1.5}
+.scale strong{display:block;font-size:14px;line-height:1.35}
+.scale p{font-size:13px;color:var(--muted);line-height:1.45;margin-top:1px}
+.gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (min-width:820px){.gates{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gate{padding:14px 14px 13px;border-radius:16px;background:var(--surface);min-width:0}
+.gate-lv{display:inline-block;font-family:"Barlow Condensed",Pretendard;font-weight:800;font-size:16px;letter-spacing:.04em;padding:2px 9px;border-radius:8px;background:var(--ink);color:var(--on-ink)}
+.gate:nth-child(1) .gate-lv{background:var(--blue);color:var(--on-blue)}
+.gate:nth-child(2) .gate-lv{background:var(--pink);color:var(--on-pink)}
+.gate:nth-child(3) .gate-lv{background:var(--lime);color:var(--on-lime)}
+.gate strong{display:block;margin-top:8px;font-size:15px;line-height:1.35}
+.gate p{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.pass{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media (min-width:700px){.pass{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pass li{padding:14px;border-radius:16px;background:var(--surface);border:1.5px solid var(--ink);min-width:0}
+.pass .pn{font-family:"Barlow Condensed",Pretendard;font-weight:800;font-size:15px;color:var(--muted);letter-spacing:.06em}
+.pass strong{display:block;font-size:16px;line-height:1.35;margin-top:2px}
+.pass span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.footnote{margin-top:10px;font-size:13.5px;color:var(--muted);font-weight:600}
+.risk h3{font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:19px;line-height:1.3}
+.risk p{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.55}
+
+/* ---------- instructor ---------- */
+.field-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.field-chip{
+  display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:9px 14px;border-radius:999px;
+  border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);
+  font-size:14px;font-weight:700;line-height:1.2;
+  transition:transform .12s ease-out;
+}
+.field-chip:active{transform:scale(.97)}
+.field-chip::before{content:"+";font-family:"JetBrains Mono",Pretendard;font-weight:700;font-size:14px;opacity:.6}
+.field-chip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.field-chip[aria-pressed="true"]::before{content:"✓";opacity:1}
+.field-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.count-pill{display:inline-flex;align-items:center;min-height:30px;padding:2px 12px;border-radius:999px;background:var(--lime);color:var(--on-lime);font-size:13px;font-weight:800}
+.role-card h3{display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.3}
+.role-tag{display:inline-flex;align-items:center;min-height:30px;padding:2px 11px;border-radius:999px;font-size:14px;font-weight:800}
+.role-tag.blue{background:var(--blue);color:var(--on-blue)}
+.role-tag.ink{background:var(--ink);color:var(--on-ink)}
+.role-card .ticks{margin-top:12px}
+.benefits{display:grid;grid-template-columns:1fr;gap:10px;min-width:0}
+@media (min-width:700px){.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.benefit{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.benefit.wide{grid-column:1 / -1;border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.bn{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:800 20px "Barlow Condensed",Pretendard;background:var(--fill);color:var(--ink)}
+.benefit:nth-child(1) .bn{background:var(--blue);color:var(--on-blue)}
+.benefit:nth-child(2) .bn{background:var(--pink);color:var(--on-pink)}
+.benefit:nth-child(3) .bn{background:var(--lime);color:var(--on-lime)}
+.benefit:nth-child(4) .bn{background:var(--ink);color:var(--on-ink)}
+.benefit:nth-child(5) .bn{background:var(--pink);color:var(--on-pink)}
+.benefit h3{font-size:16px;line-height:1.35}
+.benefit p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.55}
+.cert-note{margin-top:10px;padding:11px 13px;border-radius:12px;background:var(--fill);border-left:4px solid var(--pink);font-size:13.5px;font-weight:700;line-height:1.55;color:var(--ink)}
+.proc{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:860px){.proc{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.proc li{background:var(--surface);border-radius:16px;padding:14px 14px 13px;min-width:0}
+.proc .pnum{display:inline-flex;align-items:center;min-height:30px;padding:2px 10px;border-radius:999px;background:var(--fill);font:800 15px "Barlow Condensed",Pretendard;letter-spacing:.05em}
+.proc strong{display:block;margin-top:7px;font-size:15.5px;line-height:1.3}
+.proc p{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.caution{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border-radius:14px;background:var(--fill);font-size:14px;line-height:1.55}
+.caution .cnum{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--on-ink);font:800 14px "Barlow Condensed",Pretendard;margin-top:1px}
+
+/* ---------- checklist ---------- */
+.ck-card{display:grid;gap:16px}
+.ck-progress-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ck-count{font-family:"Barlow Condensed","Pretendard",sans-serif;font-weight:800;font-size:24px;line-height:1}
+.progress{height:12px;border-radius:999px;background:var(--fill);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.progress span{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--blue) 0 33%,var(--pink) 33% 66%,var(--lime) 66% 100%);transition:width .2s ease-out}
+.field-label{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
+.text-input{
+  width:100%;min-height:52px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:16px;font-weight:600;appearance:none;
+}
+.text-input::placeholder{color:var(--muted);opacity:.7}
+.text-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(20,99,255,.25)}
+.choices{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:560px){.choices{grid-template-columns:1fr 1fr}}
+.choice{position:relative;display:block;cursor:pointer;min-width:0}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice-face{
+  display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:64px;
+  padding:11px 15px;border-radius:16px;background:var(--fill);border:1.5px solid transparent;
+}
+.choice-face strong{font-size:15.5px;line-height:1.35}
+.choice-face small{font-size:12.5px;color:var(--muted)}
+.choice input:checked + .choice-face{border-color:var(--ink);background:var(--surface);box-shadow:3px 3px 0 var(--hard)}
+.choice input:focus-visible + .choice-face{outline:3px solid var(--blue-text);outline-offset:2px}
+.checks{display:grid;gap:8px}
+.check{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 13px;border-radius:14px;background:var(--fill);cursor:pointer}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);background:var(--surface);display:grid;place-items:center}
+.check .box svg{width:15px;height:15px;opacity:0}
+.check .txt{font-size:14.5px;font-weight:600;line-height:1.4;min-width:0}
+.check input:checked + .box{background:var(--ink);border-color:var(--ink)}
+.check input:checked + .box svg{opacity:1}
+.check input:focus-visible + .box{outline:3px solid var(--blue-text);outline-offset:2px}
+.ck-summary{padding:12px 14px;border-radius:14px;background:var(--fill);font-size:13.5px;line-height:1.55;min-width:0}
+.ck-summary b{font-weight:800}
+.ck-summary .val{color:var(--muted)}
+
+/* ---------- partner ---------- */
+.big-cta{margin-top:54px;display:grid;gap:18px;align-items:center;padding:24px 20px;border-radius:24px;background:var(--ink);color:var(--on-ink)}
+@media (min-width:760px){.big-cta{grid-template-columns:minmax(0,1.2fr) auto;padding:30px 28px}}
+.big-cta h3{font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:clamp(22px,3.4vw,30px);line-height:1.2}
+.big-cta p{font-size:14.5px;margin-top:8px;opacity:.86;line-height:1.55;max-width:52ch}
+.big-cta .btn{justify-self:start}
+.crit h3{font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:20px;line-height:1.3}
+.crit p{font-size:14px;color:var(--muted);margin-top:5px;line-height:1.5}
+.crit .cn2{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;font:800 17px "Barlow Condensed",Pretendard;margin-bottom:8px}
+.crit:nth-child(1) .cn2{background:var(--blue);color:var(--on-blue)}
+.crit:nth-child(2) .cn2{background:var(--pink);color:var(--on-pink)}
+.crit:nth-child(3) .cn2{background:var(--lime);color:var(--on-lime)}
+.crit:nth-child(4) .cn2{background:var(--ink);color:var(--on-ink)}
+.pact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:760px){.pact{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pact li{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 13px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:14.5px;font-weight:700;line-height:1.3;min-width:0}
+.pact .pi{flex:none;font:800 15px "Barlow Condensed",Pretendard;color:var(--muted);letter-spacing:.05em}
+.decide{display:grid;gap:8px}
+.decide li{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--surface);font-size:14.5px;line-height:1.5}
+.decide .di{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font:800 13px "Barlow Condensed",Pretendard;margin-top:1px}
+.decide small{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+.mode-card h3{font-family:"Black Han Sans",Pretendard;font-weight:400;font-size:20px;line-height:1.25}
+.mode-card p{font-size:14px;color:var(--muted);margin-top:5px;line-height:1.55}
+.mode-card .mtag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:800;margin-bottom:8px}
+.mode-card:nth-child(1) .mtag{background:var(--blue);color:var(--on-blue)}
+.mode-card:nth-child(2) .mtag{background:var(--pink);color:var(--on-pink)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:64px;border-top:1.5px solid var(--ink);padding:26px 0 calc(46px + var(--safe-b))}
+.foot-in{display:grid;gap:6px}
+.foot .ribbon{width:110px;height:13px;margin-bottom:8px}
+.foot-org{font-family:"Black Han Sans",Pretendard;font-size:19px;line-height:1.25}
+.foot-meta{font-size:13px;color:var(--muted);line-height:1.6;font-variant-numeric:tabular-nums}
+.foot-fine{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- external web: inquiry toast ---------- */
+.moos-toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,16px);z-index:999;
+  max-width:min(92vw,520px);padding:14px 18px;border-radius:14px;
+  background:var(--ink);color:var(--on-ink);border:1.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--hard);
+  font-size:14.5px;font-weight:700;line-height:1.4;text-align:center;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .18s ease-out,transform .18s ease-out,visibility .18s;
+}
+.moos-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  .moos-toast{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <button class="brand" type="button" data-goto="about" aria-label="무스 아카이브 × AX FDE — 소개로">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" class="f-night"/>
+        <polygon points="4,24 21,8 26,8 9,24" class="f-blue"/>
+        <polygon points="11,25 26,12 28,12 13,25" class="f-pink"/>
+        <polygon points="17,26 29,15 30,15 18,26" class="f-lime"/>
+      </svg>
+      <span class="b-name">MOO'S ARCHIVE</span>
+      <span class="b-x">× AX FDE</span>
+    </button>
+    <div class="tabs" role="tablist" aria-label="사이트 섹션">
+      <button class="tab" type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about">소개</button>
+      <button class="tab" type="button" role="tab" id="tab-campus" aria-controls="panel-campus" aria-selected="false" tabindex="-1" data-tab="campus">FDE 육성</button>
+      <button class="tab" type="button" role="tab" id="tab-instructor" aria-controls="panel-instructor" aria-selected="false" tabindex="-1" data-tab="instructor">강사 모집</button>
+      <button class="tab" type="button" role="tab" id="tab-partner" aria-controls="panel-partner" aria-selected="false" tabindex="-1" data-tab="partner">기업·발주</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ 패널 1: 소개 ============ -->
+<section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" data-panel="about">
+  <div class="wrap">
+
+    <div class="hero">
+      <div class="hero-head">
+        <div class="hero-meta">
+          <span class="meta-chip"><b>작성일</b>2027-01-01</span>
+          <span class="meta-chip"><b>제안서 근거일</b>2026-12-29</span>
+        </div>
+        <h1 class="hero-title">MOO'S ARCHIVE<span class="t2"><span class="hl">× AX FDE</span></span></h1>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-sub">현장 문제를 끝까지 바꾸는<br>AI·AX 교육 운영 플랫폼</p>
+          <p class="hero-desc">대학·공공기관·기업의 AI·AX 교육 수요와 검증된 강사를 연결합니다. 8주 FDE 육성 과정으로 실제 기업의 Hero Workflow 하나를 바꿔본 증거를 만듭니다.</p>
+          <div class="hero-actions">
+            <button class="btn btn-blue" type="button" data-goto="campus">FDE 육성 프로그램 보기 →</button>
+            <button class="btn btn-ink" type="button" data-goto="instructor">AI·AX 강사 지원하기 →</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice">
+            <rect x="0" y="0" width="520" height="420" class="f-night"/>
+            <polygon points="0,420 520,44 520,176 150,420" class="f-blue"/>
+            <polygon points="224,420 520,184 520,272 352,420" class="f-pink"/>
+            <polygon points="394,420 520,294 520,338 454,420" class="f-lime"/>
+            <circle cx="418" cy="178" r="54" class="f-lime"/>
+            <text x="418" y="190" text-anchor="middle" font-family="Black Han Sans, Pretendard, sans-serif" font-size="36" fill="#0F1117">8주</text>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="stats" aria-label="프로그램 핵심 구조">
+        <li class="stat pop"><span class="stat-label"><i class="dot blue"></i>Pre-work</span><strong class="stat-num">2<span>주</span></strong></li>
+        <li class="stat pop"><span class="stat-label"><i class="dot blue"></i>Learn</span><strong class="stat-num">4<span>주</span></strong></li>
+        <li class="stat pop"><span class="stat-label"><i class="dot pink"></i>Field</span><strong class="stat-num">4<span>주</span></strong></li>
+        <li class="stat pop"><span class="stat-label"><i class="dot pink"></i>Follow-up</span><strong class="stat-num">4·8<span>주</span></strong></li>
+        <li class="stat pop"><span class="stat-label"><i class="dot lime"></i>핵심 역량</span><strong class="stat-num">6<span>대</span></strong></li>
+        <li class="stat pop"><span class="stat-label"><i class="dot lime"></i>Pod 구성</span><strong class="stat-num">3~4<span>명</span></strong></li>
+      </ul>
+    </div>
+
+    <div class="tracks">
+      <button class="track-card pop" type="button" data-goto="campus">
+        <svg class="tc-art" viewBox="0 0 150 120" aria-hidden="true">
+          <polygon points="30,120 150,10 150,46 72,120" class="f-blue"/>
+          <polygon points="88,120 150,60 150,84 116,120" class="f-pink"/>
+          <polygon points="124,120 150,94 150,108 138,120" class="f-lime"/>
+        </svg>
+        <span class="tc-kicker">Pre-work 2주 · Learn 4주 · Field 4주 · Follow-up 4·8주</span>
+        <strong class="tc-title">FDE 육성 프로그램 보기</strong>
+        <span class="tc-desc">4단계 여정과 6대 핵심 역량, Gate별 수료 기준까지</span>
+        <span class="tc-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="track-card pop" type="button" data-goto="instructor">
+        <svg class="tc-art" viewBox="0 0 150 120" aria-hidden="true">
+          <polygon points="30,120 150,10 150,46 72,120" class="f-lime"/>
+          <polygon points="88,120 150,60 150,84 116,120" class="f-pink"/>
+          <polygon points="124,120 150,94 150,108 138,120" class="f-blue"/>
+        </svg>
+        <span class="tc-kicker">시니어 강사 · 실무 강사 환영</span>
+        <strong class="tc-title">AI·AX 강사 지원하기</strong>
+        <span class="tc-desc">수주 부담 없이 교육에 집중하는 강사풀 등록 안내</span>
+        <span class="tc-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <section class="block" aria-labelledby="s-about-1">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">01</span>
+        <div>
+          <h2 class="sec-title" id="s-about-1">무스 아카이브 플랫폼</h2>
+          <p class="sec-lead">무스 아카이브는 대학·공공기관·기업의 AI·AX 교육 수요와 검증된 강사를 연결하는 교육 운영 플랫폼입니다.</p>
+        </div>
+      </div>
+      <div class="card pop flow-card">
+        <ul class="ticks">
+          <li>발주처가 AI·AX 교육을 발주하면, 무스 아카이브가 적합한 강사를 배치하고 교육 운영·평가까지 책임집니다.</li>
+          <li>강사는 영업과 수주 부담 없이 교육 실행에 집중할 수 있습니다.</li>
+          <li>한 번 검증된 강사는 다음 사업에도 이어서 배치되는 구조로, 교육 물량의 연속성을 기대할 수 있습니다.</li>
+        </ul>
+
+        <svg class="flow flow-narrow" viewBox="0 0 360 592" role="img" aria-label="무스 아카이브 플랫폼 흐름: 발주처, 배치, 운영·평가, 연속 배치">
+          <rect x="16" y="8" width="328" height="104" rx="18" class="f-blue"/>
+          <text x="34" y="32" class="fnum f-onblue">01</text>
+          <text x="34" y="60" class="fttl f-onblue">발주처</text>
+          <text x="34" y="84" class="fdesc f-onblue">대학·공공기관·기업</text>
+          <text x="34" y="103" class="fdesc f-onblue">AI·AX 교육 발주</text>
+          <path d="M164 124 h16 v-9 l16 15 -16 15 v-9 h-16 z" class="f-ink"/>
+
+          <rect x="16" y="164" width="328" height="104" rx="18" class="f-pink"/>
+          <text x="34" y="188" class="fnum f-onpink">02</text>
+          <text x="34" y="216" class="fttl f-onpink">배치</text>
+          <text x="34" y="240" class="fdesc f-onpink">분야·일정·지역에 맞는</text>
+          <text x="34" y="259" class="fdesc f-onpink">검증된 강사 배치</text>
+          <path d="M164 280 h16 v-9 l16 15 -16 15 v-9 h-16 z" class="f-ink"/>
+
+          <rect x="16" y="320" width="328" height="104" rx="18" class="f-lime"/>
+          <text x="34" y="344" class="fnum f-onlime">03</text>
+          <text x="34" y="372" class="fttl f-onlime">운영·평가</text>
+          <text x="34" y="396" class="fdesc f-onlime">표준 교안·실습 자료로 운영</text>
+          <text x="34" y="415" class="fdesc f-onlime">평가와 교육 결과 축적</text>
+          <path d="M164 436 h16 v-9 l16 15 -16 15 v-9 h-16 z" class="f-ink"/>
+
+          <rect x="16" y="476" width="328" height="104" rx="18" class="f-ink"/>
+          <text x="34" y="500" class="fnum f-onink">04</text>
+          <text x="34" y="528" class="fttl f-onink">연속 배치</text>
+          <text x="34" y="552" class="fdesc f-onink">검증된 강사 후속 사업 우선 배치</text>
+          <text x="34" y="571" class="fdesc f-onink">연속 배치의 선순환</text>
+        </svg>
+
+        <svg class="flow flow-wide" viewBox="0 0 960 240" role="img" aria-label="무스 아카이브 플랫폼 흐름: 발주처, 배치, 운영·평가, 연속 배치">
+          <rect x="6" y="60" width="210" height="118" rx="18" class="f-blue"/>
+          <text x="24" y="86" class="fnum f-onblue">01</text>
+          <text x="24" y="118" class="fttl f-onblue">발주처</text>
+          <text x="24" y="144" class="fdesc f-onblue">대학·공공기관·기업</text>
+          <text x="24" y="164" class="fdesc f-onblue">AI·AX 교육 발주</text>
+          <path d="M222 111 h10 v-8 l12 16 -12 16 v-8 h-10 z" class="f-ink"/>
+
+          <rect x="252" y="60" width="210" height="118" rx="18" class="f-pink"/>
+          <text x="270" y="86" class="fnum f-onpink">02</text>
+          <text x="270" y="118" class="fttl f-onpink">배치</text>
+          <text x="270" y="144" class="fdesc f-onpink">분야·일정·지역 맞춤</text>
+          <text x="270" y="164" class="fdesc f-onpink">검증된 강사 배치</text>
+          <path d="M468 111 h10 v-8 l12 16 -12 16 v-8 h-10 z" class="f-ink"/>
+
+          <rect x="498" y="60" width="210" height="118" rx="18" class="f-lime"/>
+          <text x="516" y="86" class="fnum f-onlime">03</text>
+          <text x="516" y="118" class="fttl f-onlime">운영·평가</text>
+          <text x="516" y="144" class="fdesc f-onlime">표준 교안·실습 자료 운영</text>
+          <text x="516" y="164" class="fdesc f-onlime">평가·교육 결과 축적</text>
+          <path d="M714 111 h10 v-8 l12 16 -12 16 v-8 h-10 z" class="f-ink"/>
+
+          <rect x="744" y="60" width="210" height="118" rx="18" class="f-ink"/>
+          <text x="762" y="86" class="fnum f-onink">04</text>
+          <text x="762" y="118" class="fttl f-onink">연속 배치</text>
+          <text x="762" y="144" class="fdesc f-onink">검증 강사 우선 재배치</text>
+          <text x="762" y="164" class="fdesc f-onink">연속 배치의 선순환</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-about-2">
+      <div class="sec-head">
+        <span class="sec-num pink" aria-hidden="true">02</span>
+        <div>
+          <h2 class="sec-title" id="s-about-2">기대효과 3축</h2>
+          <p class="sec-lead">강사와 발주처, 그리고 교육 품질과 생태계가 함께 좋아지는 구조입니다.</p>
+        </div>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <h3 class="mini-title">강사</h3>
+          <p style="font-size:14.5px;color:var(--muted)">수주와 영업에 쓰던 시간을 교육에 쓸 수 있고, 한 번 검증되면 후속 사업으로 이어지는 연속성을 기대할 수 있습니다.</p>
+        </article>
+        <article class="card">
+          <h3 class="mini-title">발주처</h3>
+          <p style="font-size:14.5px;color:var(--muted)">분야별 검증된 강사를 한곳에서 배치받을 수 있어 강사 확보와 계약 부담이 줄어듭니다.</p>
+        </article>
+        <article class="card">
+          <h3 class="mini-title">교육 품질 · 생태계</h3>
+          <p style="font-size:14.5px;color:var(--muted)">표준화된 콘텐츠와 평가 체계로 강사에 따른 품질 편차를 줄이고, 사업마다 축적되는 평가 기록이 다음 교육의 품질을 높입니다. 전략형·구현형 Pod 단위의 AX 전환 인력 공급 모델로 이어집니다.</p>
+        </article>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- ============ 패널 2: FDE 육성 ============ -->
+<section class="panel" id="panel-campus" role="tabpanel" aria-labelledby="tab-campus" data-panel="campus" hidden>
+  <div class="wrap">
+
+    <header class="page-head">
+      <svg class="ribbon" viewBox="0 0 132 16" aria-hidden="true">
+        <polygon points="0,16 84,0 100,0 16,16" class="f-blue"/>
+        <polygon points="28,16 108,2 116,2 36,16" class="f-pink"/>
+        <polygon points="48,16 122,4 128,4 54,16" class="f-lime"/>
+      </svg>
+      <p class="page-org">무스 아카이브 (MOO'S ARCHIVE) · 제안서 근거일 2026-12-29</p>
+      <h2 class="page-title">FDE 육성 <em class="hl-pink">캠퍼스</em></h2>
+      <p class="page-lead">8주 안에 AX Fellow·Junior FDE의 출발점을 만듭니다. 완성형 인력을 주장하지 않으며, 실제 기업의 Hero Workflow 하나를 바꿔본 증거(Field Evidence)를 가진 사람을 배출하는 것을 목표로 합니다.</p>
+      <svg class="page-art" viewBox="0 0 250 130" aria-hidden="true">
+        <polygon points="70,130 250,18 250,54 118,130" class="f-blue"/>
+        <polygon points="140,130 250,60 250,86 176,130" class="f-pink"/>
+        <polygon points="196,130 250,94 250,108 218,130" class="f-lime"/>
+      </svg>
+    </header>
+
+    <section class="block" aria-labelledby="s-c-1">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">01</span>
+        <div>
+          <h2 class="sec-title" id="s-c-1">사업 개요와 추진 배경</h2>
+        </div>
+      </div>
+      <div class="card pop">
+        <p style="font-family:'Black Han Sans',Pretendard;font-weight:400;font-size:clamp(19px,2.6vw,24px);line-height:1.4">도구 숙련이 아니라, 문제 정의부터 채택·성과 측정까지 끊기지 않는 책임 흐름</p>
+        <p style="margin-top:10px;font-size:14.5px;color:var(--muted);line-height:1.6">기업의 AI 도입은 도구 보급에서 멈추는 경우가 많습니다. 현장의 업무 문제를 찾고, 새 업무방식을 직접 구현해, 조직이 실제로 쓰게 만들고, 측정 가능한 변화까지 책임지는 사람이 부족합니다.</p>
+        <div class="callout" style="margin-top:14px">
+          <strong>AX FDE(Forward Deployed Engineer)</strong>는 고객 현장에 들어가 본질적인 업무 문제를 찾고, AI·사람·소프트웨어를 결합한 새 업무방식을 설계해 직접 구현하며, 그 방식이 조직에 채택되어 측정 가능한 변화가 나올 때까지 책임지는 사람입니다.
+        </div>
+        <p class="subhead">교육 목표</p>
+        <ul class="ticks">
+          <li>실제 기업의 Hero Workflow 1건을 전환한 Field Evidence 확보</li>
+          <li>여섯 역량을 하나의 증거 기반 채점표로 평가한 역량 프로필(Career Passport) 발급</li>
+          <li>기업에 재사용 가능한 Work Pack과 측정 가능한 개선 결과 제공</li>
+          <li>전략형·구현형 Pod 단위의 AX 전환 인력 공급 모델 검증</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-c-2">
+      <div class="sec-head">
+        <span class="sec-num pink" aria-hidden="true">02</span>
+        <div>
+          <h2 class="sec-title" id="s-c-2">4단계 여정</h2>
+          <p class="sec-lead">단계를 누르면 상세 내용이 펼쳐집니다. Pre-work → Learn → Field → Follow-up 순서로 이어집니다.</p>
+        </div>
+      </div>
+
+      <div class="rail" role="group" aria-label="4단계 여정 바로가기">
+        <button class="rail-step on" type="button" data-stage="pre" aria-pressed="true"><span class="rn">STEP 01</span><strong>Pre-work</strong><small>개강 전 2주 · 온라인</small></button>
+        <button class="rail-step" type="button" data-stage="learn" aria-pressed="false"><span class="rn">STEP 02</span><strong>Learn</strong><small>4주 · W1~W4</small></button>
+        <button class="rail-step" type="button" data-stage="field" aria-pressed="false"><span class="rn">STEP 03</span><strong>Field</strong><small>4주 · 기업 현장</small></button>
+        <button class="rail-step" type="button" data-stage="followup" aria-pressed="false"><span class="rn">STEP 04</span><strong>Follow-up</strong><small>수료 후 4주 · 8주</small></button>
+      </div>
+
+      <div class="stages">
+        <article class="stage" id="stage-pre">
+          <button class="stage-head" type="button" aria-expanded="true" aria-controls="stage-pre-body">
+            <span class="stage-no" aria-hidden="true">01</span>
+            <span class="stage-title"><strong>Pre-work</strong><small>개강 전 2주 · 온라인</small></span>
+            <span class="stage-chev" aria-hidden="true"></span>
+          </button>
+          <div class="stage-body" id="stage-pre-body">
+            <p class="lead">AI·에이전트 기초를 사전학습으로 분리해 본 과정의 과밀을 해소합니다.</p>
+            <p class="subhead">사전학습 내용</p>
+            <div class="tag-row">
+              <span class="tag">AI·에이전트 기초</span>
+              <span class="tag">도구와 실행 환경</span>
+              <span class="tag">메모리</span>
+              <span class="tag">MCP·CLI·Computer Use</span>
+            </div>
+            <div class="callout gate">
+              <strong>수료 조건</strong> — 자기 업무 하나를 에이전트에게 맡겨본 결과물을 제출합니다. 미수료자는 본 과정에 진입할 수 없습니다(Gate 0).
+            </div>
+          </div>
+        </article>
+
+        <article class="stage" id="stage-learn">
+          <button class="stage-head" type="button" aria-expanded="false" aria-controls="stage-learn-body">
+            <span class="stage-no" aria-hidden="true">02</span>
+            <span class="stage-title"><strong>Learn</strong><small>4주 · 문제 정의부터 제품화까지</small></span>
+            <span class="stage-chev" aria-hidden="true"></span>
+          </button>
+          <div class="stage-body" id="stage-learn-body" hidden>
+            <p class="lead">W1 문제 정의 → W2 솔루션 구현 → W3 평가·거버넌스 → W4 채택·전환·제품화</p>
+            <p class="subhead">주차별 내용</p>
+            <ol class="weeks">
+              <li><span class="wk">W1</span><div><strong>문제 정의</strong><p>인터뷰 설계, 업무 관찰, 시간·빈도·오류 측정, Baseline 설정</p></div></li>
+              <li><span class="wk">W2</span><div><strong>솔루션 구현</strong><p>AI Coding Agent로 Repo·API·DB 다루기, 디버깅, 배포</p></div></li>
+              <li><span class="wk">W3</span><div><strong>평가·거버넌스</strong><p>Eval 설계, 권한·감사기록·Fallback, 보안</p></div></li>
+              <li><span class="wk">W4</span><div><strong>채택과 전환 및 제품화</strong><p>파일럿 운영, 저항 원인 분류(신뢰·흐름·가치), 챔피언, Work Pack 구성</p></div></li>
+            </ol>
+            <div class="callout">
+              <strong>전 주차 공통 Mission — 프로젝트 리더십</strong> · Scope 합의, 하지 않을 일 정하기, 이해관계자·위험 관리를 Mission으로 훈련합니다.
+            </div>
+          </div>
+        </article>
+
+        <article class="stage" id="stage-field">
+          <button class="stage-head" type="button" aria-expanded="false" aria-controls="stage-field-body">
+            <span class="stage-no" aria-hidden="true">03</span>
+            <span class="stage-title"><strong>Field</strong><small>4주 · 실제 기업 Hero Workflow 1건 전환</small></span>
+            <span class="stage-chev" aria-hidden="true"></span>
+          </button>
+          <div class="stage-body" id="stage-field-body" hidden>
+            <p class="lead">Pod가 실제 기업의 Hero Workflow 하나를 바꿉니다.</p>
+            <ul class="ticks" style="margin-top:10px">
+              <li><strong>기업 확보 이원화</strong> — 협력 기업 사전 확보와 수강생 소속 기업 투입을 모두 엽니다.</li>
+              <li><strong>공통 선정 기준</strong> — 반복 빈도가 높고, Baseline 측정이 가능하고, 현업 챔피언이 있으며, 데이터 접근 권한을 협약으로 보장할 수 있는 업무</li>
+              <li><strong>기업 협약 명시 사항</strong> — 데이터 접근 범위, 보안 조건, 챔피언 지정, 파일럿 기간, 성과 측정 방식, 산출물 귀속</li>
+            </ul>
+            <p class="subhead">주차별 산출물 6종</p>
+            <div class="deliver">
+              <div class="dv"><strong>Problem Definition</strong><span>문제 정의</span></div>
+              <div class="dv"><strong>As-Is / To-Be</strong><span>현행·목표 흐름</span></div>
+              <div class="dv"><strong>Git Repo (v0)</strong><span>동작하는 v0</span></div>
+              <div class="dv"><strong>Eval Report</strong><span>평가 보고서</span></div>
+              <div class="dv"><strong>Pilot Log</strong><span>파일럿 로그</span></div>
+              <div class="dv"><strong>Before / After</strong><span>전후 비교</span></div>
+            </div>
+            <p class="note" style="margin-top:10px">주차 흐름: W5~W6 Field Mission · W7 Pilot Review · W8 Work Pack Review &amp; Field Portfolio</p>
+          </div>
+        </article>
+
+        <article class="stage" id="stage-followup">
+          <button class="stage-head" type="button" aria-expanded="false" aria-controls="stage-followup-body">
+            <span class="stage-no" aria-hidden="true">04</span>
+            <span class="stage-title"><strong>Follow-up</strong><small>수료 후 4주 · 8주</small></span>
+            <span class="stage-chev" aria-hidden="true"></span>
+          </button>
+          <div class="stage-body" id="stage-followup-body" hidden>
+            <p class="lead">채택 측정을 Field 종료 시점으로 끝내지 않습니다.</p>
+            <p style="margin-top:8px;font-size:14.5px;color:var(--muted);line-height:1.6">수료 후 4주와 8주 시점에 실제 사용률과 KPI를 다시 측정하고, 이 추적 결과로 Career Passport의 Field Evidence를 확정합니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-c-3">
+      <div class="sec-head">
+        <span class="sec-num lime" aria-hidden="true">03</span>
+        <div>
+          <h2 class="sec-title" id="s-c-3">6대 핵심 역량</h2>
+          <p class="sec-lead">여섯 역량은 가운데의 전환 성과(Transformation Outcome)로 수렴합니다. 꼭짓점이나 이름을 눌러 설명과 평가 포인트를 확인하세요.</p>
+        </div>
+      </div>
+      <div class="card pop hex-card">
+        <div class="hex-wrap">
+          <div>
+            <svg class="hex" viewBox="0 0 340 340" role="group" aria-label="6대 핵심 역량 육각형 — 꼭짓점을 눌러 설명 보기">
+              <polygon points="170,58 267,114 267,226 170,282 73,226 73,114" class="hex-face"/>
+              <line x1="170" y1="170" x2="170" y2="58" class="hex-spoke"/>
+              <line x1="170" y1="170" x2="267" y2="114" class="hex-spoke"/>
+              <line x1="170" y1="170" x2="267" y2="226" class="hex-spoke"/>
+              <line x1="170" y1="170" x2="170" y2="282" class="hex-spoke"/>
+              <line x1="170" y1="170" x2="73" y2="226" class="hex-spoke"/>
+              <line x1="170" y1="170" x2="73" y2="114" class="hex-spoke"/>
+
+              <g class="hex-node c-blue" data-comp="0" role="button" tabindex="0" aria-label="문제 정의" aria-pressed="true">
+                <circle cx="170" cy="58" r="30" class="hex-hit"/>
+                <circle cx="170" cy="58" r="27" class="hex-ring"/>
+                <circle cx="170" cy="58" r="22" class="dot"/>
+                <text x="170" y="65" text-anchor="middle" class="hex-num">1</text>
+              </g>
+              <g class="hex-node c-pink" data-comp="1" role="button" tabindex="0" aria-label="프로젝트 리더십" aria-pressed="false">
+                <circle cx="267" cy="114" r="30" class="hex-hit"/>
+                <circle cx="267" cy="114" r="27" class="hex-ring"/>
+                <circle cx="267" cy="114" r="22" class="dot"/>
+                <text x="267" y="121" text-anchor="middle" class="hex-num">2</text>
+              </g>
+              <g class="hex-node c-lime" data-comp="2" role="button" tabindex="0" aria-label="솔루션 구현" aria-pressed="false">
+                <circle cx="267" cy="226" r="30" class="hex-hit"/>
+                <circle cx="267" cy="226" r="27" class="hex-ring"/>
+                <circle cx="267" cy="226" r="22" class="dot"/>
+                <text x="267" y="233" text-anchor="middle" class="hex-num">3</text>
+              </g>
+              <g class="hex-node c-blue" data-comp="3" role="button" tabindex="0" aria-label="평가·거버넌스" aria-pressed="false">
+                <circle cx="170" cy="282" r="30" class="hex-hit"/>
+                <circle cx="170" cy="282" r="27" class="hex-ring"/>
+                <circle cx="170" cy="282" r="22" class="dot"/>
+                <text x="170" y="289" text-anchor="middle" class="hex-num">4</text>
+              </g>
+              <g class="hex-node c-pink" data-comp="4" role="button" tabindex="0" aria-label="채택과 전환" aria-pressed="false">
+                <circle cx="73" cy="226" r="30" class="hex-hit"/>
+                <circle cx="73" cy="226" r="27" class="hex-ring"/>
+                <circle cx="73" cy="226" r="22" class="dot"/>
+                <text x="73" y="233" text-anchor="middle" class="hex-num">5</text>
+              </g>
+              <g class="hex-node c-lime" data-comp="5" role="button" tabindex="0" aria-label="제품화" aria-pressed="false">
+                <circle cx="73" cy="114" r="30" class="hex-hit"/>
+                <circle cx="73" cy="114" r="27" class="hex-ring"/>
+                <circle cx="73" cy="114" r="22" class="dot"/>
+                <text x="73" y="121" text-anchor="middle" class="hex-num">6</text>
+              </g>
+
+              <circle cx="170" cy="170" r="48" class="hex-core"/>
+              <text x="170" y="165" text-anchor="middle" class="hex-core-t">전환 성과</text>
+              <text x="170" y="181" text-anchor="middle" class="hex-core-s">Transformation</text>
+              <text x="170" y="193" text-anchor="middle" class="hex-core-s">Outcome</text>
+            </svg>
+            <div class="comp-chips">
+              <button class="comp-chip c-blue" type="button" data-comp="0" aria-pressed="true"><span class="cn">1</span>문제 정의</button>
+              <button class="comp-chip c-pink" type="button" data-comp="1" aria-pressed="false"><span class="cn">2</span>프로젝트 리더십</button>
+              <button class="comp-chip c-lime" type="button" data-comp="2" aria-pressed="false"><span class="cn">3</span>솔루션 구현</button>
+              <button class="comp-chip c-blue" type="button" data-comp="3" aria-pressed="false"><span class="cn">4</span>평가·거버넌스</button>
+              <button class="comp-chip c-pink" type="button" data-comp="4" aria-pressed="false"><span class="cn">5</span>채택과 전환</button>
+              <button class="comp-chip c-lime" type="button" data-comp="5" aria-pressed="false"><span class="cn">6</span>제품화</button>
+            </div>
+          </div>
+
+          <div class="comp-detail" aria-live="polite">
+            <h3 id="comp-name">문제 정의</h3>
+            <p class="comp-desc" id="comp-desc"></p>
+            <p class="rubric-title">4점 행동 루브릭 · 평가 포인트</p>
+            <ul class="rubric" id="comp-rubric"></ul>
+          </div>
+        </div>
+
+        <div class="growth">
+          <p class="growth-sentence">성장 경로는 연차가 아니라 독립적으로 책임질 수 있는 범위로 나눕니다. Task에서 Workflow, Outcome, System으로 확장하며, Strategist Track과 Builder·Platform Track으로 심화합니다.</p>
+          <div class="growth-path" aria-label="성장 경로">
+            <span class="growth-step gs-1">Task</span>
+            <span class="growth-arrow" aria-hidden="true">→</span>
+            <span class="growth-step gs-2">Workflow</span>
+            <span class="growth-arrow" aria-hidden="true">→</span>
+            <span class="growth-step gs-3">Outcome</span>
+            <span class="growth-arrow" aria-hidden="true">→</span>
+            <span class="growth-step gs-4">System</span>
+          </div>
+          <div class="track-chips">
+            <div class="track-chip"><strong>Strategist Track</strong><span>문제 정의 · 프로젝트 리더십 · 채택과 전환 중심</span></div>
+            <div class="track-chip"><strong>Builder·Platform Track</strong><span>솔루션 구현 · 평가·거버넌스 · 제품화 중심</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-c-4">
+      <div class="sec-head">
+        <span class="sec-num ink" aria-hidden="true">04</span>
+        <div>
+          <h2 class="sec-title" id="s-c-4">Pod 구성과 선발</h2>
+          <p class="sec-lead">수강생은 전략형·구현형 혼합 Pod로 구성합니다.</p>
+        </div>
+      </div>
+      <div class="card pod-card">
+        <div class="pod-eq">
+          <span class="pod-big">3~4<span>명</span></span>
+          <span class="pod-plus" aria-hidden="true">=</span>
+          <span class="pod-part a">전략형 1~2명</span>
+          <span class="pod-plus" aria-hidden="true">+</span>
+          <span class="pod-part b">구현형 2명</span>
+        </div>
+        <p class="note">Pod당 3~4명, 전략형 1~2명과 구현형 2명으로 편성합니다.</p>
+      </div>
+      <p class="subhead" style="margin-top:16px">선발 3단계</p>
+      <div class="step-cards">
+        <article class="step-card">
+          <span class="sn">STEP 01</span>
+          <h3>Decomposition</h3>
+          <p>불완전한 업무 문제를 쪼개는 과제</p>
+        </article>
+        <article class="step-card">
+          <span class="sn">STEP 02</span>
+          <h3>Mini Build</h3>
+          <p>제한 시간 내 작은 자동화 구현</p>
+        </article>
+        <article class="step-card">
+          <span class="sn">STEP 03</span>
+          <h3>Interview</h3>
+          <p>전략형·구현형 성향과 Pod 구성 판단</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-c-5">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">05</span>
+        <div>
+          <h2 class="sec-title" id="s-c-5">평가 및 수료 기준</h2>
+          <p class="sec-lead">출석이 아니라 해낼 수 있는지를 봅니다. 정량 지표와 정성 판단을 나누지 않고, 모든 역량을 하나의 증거 기반 채점표로 평가합니다. 각 축마다 관찰 가능한 증거를 같은 4점 척도로 환산하고, 점수에는 반드시 근거 증거를 붙입니다.</p>
+        </div>
+      </div>
+
+      <p class="subhead">4점 척도</p>
+      <ul class="scale">
+        <li><span class="pt">1점 · L1</span><div><strong>이해</strong><p>개념 설명은 가능하나 가이드가 있어도 독립 수행 불가</p></div></li>
+        <li><span class="pt">2점 · L2</span><div><strong>지도하 수행 — AX Fellow</strong><p>체크리스트·코칭이 있으면 산출물 완성 가능</p></div></li>
+        <li><span class="pt">3점 · L3</span><div><strong>독립 수행 — Junior FDE</strong><p>현장 Workflow 1개를 혼자 끝까지 운영·검증</p></div></li>
+        <li><span class="pt">4점 · L4</span><div><strong>리드·재사용 — FDE 이상</strong><p>모호한 문제 주도 + 타 팀이 재사용할 자산 제작</p></div></li>
+      </ul>
+
+      <p class="subhead">승급 Gate 4단계</p>
+      <div class="gates">
+        <article class="gate pop"><span class="gate-lv">Gate 0</span><strong>Pre-work 수료</strong><p>자기 업무 하나를 에이전트에게 맡겨본 결과물 제출</p></article>
+        <article class="gate pop"><span class="gate-lv">Gate 1</span><strong>문제 정의</strong><p>Baseline 수치 포함</p></article>
+        <article class="gate pop"><span class="gate-lv">Gate 2</span><strong>구현</strong><p>동작하는 v0와 Eval Report</p></article>
+        <article class="gate pop"><span class="gate-lv">Gate 3</span><strong>Field 성과</strong><p>Before/After와 사용자 피드백</p></article>
+      </div>
+
+      <p class="subhead">수료 3조건 — 평균 점수로 판단하지 않습니다</p>
+      <ul class="pass">
+        <li><span class="pn">01</span><strong>전 축 2.5 이상</strong><span>4점 만점</span></li>
+        <li><span class="pn">02</span><strong>강점 축 1개 이상 3.5 이상</strong><span>강점 프로필로 확인</span></li>
+        <li><span class="pn">03</span><strong>Field Evidence 필수</strong><span>Before/After와 사용자 피드백 포함</span></li>
+      </ul>
+      <p class="footnote">셋 중 하나라도 미달이면 수료 불가.</p>
+
+      <div class="callout" style="margin-top:14px">
+        <strong>평가 편차 통제</strong> — Gate마다 평가자 2인 이상과 사전 캘리브레이션으로 통제합니다. Gate 탈락 시 부족한 축만 보완 Mission을 수행해 1회 재평가하며, 재평가에서도 미달이면 수료가 아닌 이수 기록만 남깁니다.
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-c-6">
+      <div class="sec-head">
+        <span class="sec-num pink" aria-hidden="true">06</span>
+        <div>
+          <h2 class="sec-title" id="s-c-6">운영 리스크 &amp; 대응</h2>
+        </div>
+      </div>
+      <div class="grid2">
+        <article class="card risk"><h3>Field 기업 미확보</h3><p>개강 전 협력 기업 풀을 먼저 확정하고, 소속 기업 투입은 협약 조건을 동일하게 적용합니다.</p></article>
+        <article class="card risk"><h3>데이터 접근 거부</h3><p>협약 단계에서 접근 범위를 명시하고, 불가 시 대체 Workflow로 전환하는 기준을 사전 합의합니다.</p></article>
+        <article class="card risk"><h3>채택 실패</h3><p>저항 원인을 신뢰·흐름·가치로 분류해 대응하고, Follow-up 측정으로 실제 채택을 검증합니다.</p></article>
+        <article class="card risk"><h3>평가 편차</h3><p>캘리브레이션과 2인 평가로 통제합니다.</p></article>
+      </div>
+      <div style="margin-top:18px">
+        <button class="btn btn-line" type="button" data-goto="partner">Field 협력기업 참여 안내 보기 →</button>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- ============ 패널 3: 강사 모집 ============ -->
+<section class="panel" id="panel-instructor" role="tabpanel" aria-labelledby="tab-instructor" data-panel="instructor" hidden>
+  <div class="wrap">
+
+    <header class="page-head">
+      <svg class="ribbon" viewBox="0 0 132 16" aria-hidden="true">
+        <polygon points="0,16 84,0 100,0 16,16" class="f-lime"/>
+        <polygon points="28,16 108,2 116,2 36,16" class="f-pink"/>
+        <polygon points="48,16 122,4 128,4 54,16" class="f-blue"/>
+      </svg>
+      <p class="page-org">무스 아카이브 (MOO'S ARCHIVE) · 작성일 2027-01-01</p>
+      <h2 class="page-title">AI·AX <em class="hl-lime">강사 모집</em></h2>
+      <p class="page-lead">시니어 강사(경력·교육 실적 풍부)와 실무 강사(현장 프로젝트 경험 보유) 모두 환영합니다. 영업과 수주 부담 없이 교육 실행에 집중하는 강사풀입니다.</p>
+      <svg class="page-art" viewBox="0 0 250 130" aria-hidden="true">
+        <polygon points="70,130 250,18 250,54 118,130" class="f-lime"/>
+        <polygon points="140,130 250,60 250,86 176,130" class="f-pink"/>
+        <polygon points="196,130 250,94 250,108 218,130" class="f-blue"/>
+      </svg>
+    </header>
+
+    <section class="block" aria-labelledby="s-i-1">
+      <div class="sec-head">
+        <span class="sec-num lime" aria-hidden="true">01</span>
+        <div>
+          <h2 class="sec-title" id="s-i-1">모집 분야</h2>
+          <p class="sec-lead">다음 분야에서 강의·실습·멘토링이 가능한 강사를 모집합니다. 관심 분야를 눌러 저장해 두세요.</p>
+        </div>
+      </div>
+      <div class="field-wrap" role="group" aria-label="모집 분야 선택">
+        <button class="field-chip" type="button" data-field="genai" data-label="생성형 AI 활용" aria-pressed="false">생성형 AI 활용</button>
+        <button class="field-chip" type="button" data-field="agent" data-label="AI Agent 구축·실습" aria-pressed="false">AI Agent 구축·실습</button>
+        <button class="field-chip" type="button" data-field="automation" data-label="업무 자동화" aria-pressed="false">업무 자동화</button>
+        <button class="field-chip" type="button" data-field="vibe" data-label="바이브코딩" aria-pressed="false">바이브코딩</button>
+        <button class="field-chip" type="button" data-field="fullstack" data-label="풀스택·앱 개발" aria-pressed="false">풀스택·앱 개발</button>
+        <button class="field-chip" type="button" data-field="manufacturing" data-label="제조 AI·스마트팩토리" aria-pressed="false">제조 AI·스마트팩토리</button>
+        <button class="field-chip" type="button" data-field="data" data-label="데이터 분석" aria-pressed="false">데이터 분석</button>
+        <button class="field-chip" type="button" data-field="public" data-label="공공 AI서비스 기획" aria-pressed="false">공공 AI서비스 기획</button>
+        <button class="field-chip" type="button" data-field="dx" data-label="디지털 전환 교육" aria-pressed="false">디지털 전환 교육</button>
+        <button class="field-chip" type="button" data-field="etc" data-label="기타" aria-pressed="false">기타</button>
+      </div>
+      <div class="field-foot">
+        <span class="count-pill" id="field-count">관심 분야 선택</span>
+        <span class="note">선택한 분야는 이 미니앱에 저장됩니다.</span>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-i-2">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">02</span>
+        <div>
+          <h2 class="sec-title" id="s-i-2">강사의 역할과 무스 아카이브의 역할</h2>
+        </div>
+      </div>
+      <div class="grid2">
+        <article class="card role-card">
+          <h3><span class="role-tag blue">강사</span>교육 실행</h3>
+          <ul class="ticks">
+            <li>강의 및 실습 지도, 수강생 멘토링</li>
+            <li>교육 콘텐츠(교안, 실습 과제) 검토와 현장 피드백</li>
+            <li>교육 결과 보고에 필요한 평가 자료 제공</li>
+          </ul>
+        </article>
+        <article class="card role-card">
+          <h3><span class="role-tag ink">무스 아카이브</span>운영·배치</h3>
+          <ul class="ticks ink">
+            <li>교육 운영, 일정 조율, 발주처 협의</li>
+            <li>영업·입찰·수주</li>
+            <li>표준 교안과 실습 자료 제공</li>
+            <li>강사풀 등록·사업 배치·평가 축적</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-i-3">
+      <div class="sec-head">
+        <span class="sec-num pink" aria-hidden="true">03</span>
+        <div>
+          <h2 class="sec-title" id="s-i-3">지원 자격과 활동 방식</h2>
+        </div>
+      </div>
+      <div class="grid2">
+        <article class="card">
+          <h3 class="mini-title">지원 자격</h3>
+          <ul class="ticks pink">
+            <li>해당 분야 실무 경력 또는 교육 경력이 있는 분</li>
+            <li>이력서와 교육·프로젝트 실적 자료를 제출할 수 있는 분</li>
+            <li>사업 일정에 맞춰 강의 일정 조율이 가능한 분</li>
+          </ul>
+          <p class="note" style="margin-top:12px">자격증이나 학위보다 실제 현장 경험과 교육 실적을 우선해 검토합니다.</p>
+        </article>
+        <article class="card">
+          <h3 class="mini-title">활동 방식</h3>
+          <ul class="ticks">
+            <li>사업 단위로 강사를 배치합니다. 상시 근무가 아닙니다.</li>
+            <li>사업이 확정되면 분야·일정·지역 조건에 맞는 강사에게 먼저 안내합니다.</li>
+            <li>교육 콘텐츠와 평가 기준은 표준화해 제공하므로, 강사가 바뀌어도 품질이 유지되는 구조입니다.</li>
+            <li>사업마다 강사 평가와 교육 결과를 축적해 다음 배치에 반영합니다.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-i-4">
+      <div class="sec-head">
+        <span class="sec-num lime" aria-hidden="true">04</span>
+        <div>
+          <h2 class="sec-title" id="s-i-4">강사 혜택 5가지</h2>
+        </div>
+      </div>
+      <div class="benefits">
+        <article class="benefit"><span class="bn" aria-hidden="true">01</span><div><h3>강사비</h3><p>사업 조건에 따라 협의해 정합니다.</p></div></article>
+        <article class="benefit"><span class="bn" aria-hidden="true">02</span><div><h3>수주 부담 없음</h3><p>영업, 입찰, 발주처 협의는 무스 아카이브가 맡습니다.</p></div></article>
+        <article class="benefit"><span class="bn" aria-hidden="true">03</span><div><h3>연속 배치</h3><p>검증된 강사는 후속 사업에도 우선 배치됩니다.</p></div></article>
+        <article class="benefit"><span class="bn" aria-hidden="true">04</span><div><h3>콘텐츠 지원</h3><p>표준 교안과 실습 자료를 제공해 강의 준비 부담을 줄입니다.</p></div></article>
+        <article class="benefit wide"><span class="bn" aria-hidden="true">05</span><div><h3>역량 인증 연계</h3><p>현장 증거(Field Evidence) 기반의 AX FDE 자격증 체계를 설계 중이며, 강사 활동 실적과 연계할 계획입니다.</p><div class="cert-note">단, 민간자격 등록 전에는 등록·공인 관련 표기를 하지 않습니다.</div></div></article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-i-5">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">05</span>
+        <div>
+          <h2 class="sec-title" id="s-i-5">지원 절차 5단계</h2>
+        </div>
+      </div>
+      <ol class="proc">
+        <li><span class="pnum">01</span><strong>지원 접수</strong><p>이력서와 교육·프로젝트 실적 자료를 제출합니다.</p></li>
+        <li><span class="pnum">02</span><strong>서류 검토</strong><p>분야 적합성과 실적을 검토합니다.</p></li>
+        <li><span class="pnum">03</span><strong>면담</strong><p>강의 가능 분야, 일정, 지역 조건을 확인합니다.</p></li>
+        <li><span class="pnum">04</span><strong>강사풀 등록</strong><p>검증이 완료되면 강사풀에 등록됩니다.</p></li>
+        <li><span class="pnum">05</span><strong>사업 배치</strong><p>사업 확정 시 조건에 맞는 강사에게 안내하고, 동의 후 계약합니다.</p></li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="s-i-6">
+      <div class="sec-head">
+        <span class="sec-num ink" aria-hidden="true">06</span>
+        <div>
+          <h2 class="sec-title" id="s-i-6">유의 사항</h2>
+        </div>
+      </div>
+      <div style="display:grid;gap:8px">
+        <div class="caution"><span class="cnum" aria-hidden="true">1</span><span>본 안내는 강사 모집을 위한 것으로, 특정 사업의 배치를 보장하지 않습니다. 실제 배치는 사업 확정 후 조건에 따라 안내합니다.</span></div>
+        <div class="caution"><span class="cnum" aria-hidden="true">2</span><span>제출된 이력서와 실적 자료는 강사풀 등록과 사업 배치 검토에만 사용합니다.</span></div>
+        <div class="caution"><span class="cnum" aria-hidden="true">3</span><span>강사와 발주처 사이의 직접 거래는 계약 조건에 따라 제한될 수 있습니다.</span></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-i-7">
+      <div class="sec-head">
+        <span class="sec-num pink" aria-hidden="true">07</span>
+        <div>
+          <h2 class="sec-title" id="s-i-7">지원 준비 체크리스트</h2>
+          <p class="sec-lead">항목을 채우면 그대로 저장되고, 다음에 열어도 유지됩니다.</p>
+        </div>
+      </div>
+      <div class="card pop ck-card">
+        <div>
+          <div class="ck-progress-top">
+            <span class="field-label" style="margin:0">지원 준비도</span>
+            <span class="ck-count" id="ck-count">준비 0 / 6</span>
+          </div>
+          <div class="progress" id="ck-progress" role="progressbar" aria-label="지원 준비도" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="ck-bar"></span></div>
+        </div>
+
+        <div>
+          <label class="field-label" for="ck-name">이름</label>
+          <input class="text-input" type="text" id="ck-name" name="ck-name" maxlength="40" autocomplete="name" placeholder="이름을 입력하세요">
+        </div>
+
+        <div>
+          <span class="field-label" id="ck-type-label">강사 유형</span>
+          <div class="choices" role="radiogroup" aria-labelledby="ck-type-label">
+            <label class="choice">
+              <input type="radio" name="ck-type" value="senior" id="ck-type-senior">
+              <span class="choice-face"><strong>시니어 강사</strong><small>경력·교육 실적 풍부</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="ck-type" value="practitioner" id="ck-type-practitioner">
+              <span class="choice-face"><strong>실무 강사</strong><small>현장 프로젝트 경험 보유</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="checks">
+          <label class="check">
+            <input type="checkbox" id="ck-resume">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 L6.5 12.5 L13.5 3.5" fill="none" class="s-bg" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="txt">이력서 준비 완료</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="ck-portfolio">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 L6.5 12.5 L13.5 3.5" fill="none" class="s-bg" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="txt">교육·프로젝트 실적 자료 준비 완료</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="ck-schedule">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 L6.5 12.5 L13.5 3.5" fill="none" class="s-bg" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="txt">사업 일정에 맞춰 강의 일정 조율 가능</span>
+          </label>
+        </div>
+
+        <div class="ck-summary">
+          <b>관심 분야</b> · <span class="val" id="ck-fields">아직 선택하지 않음</span>
+        </div>
+
+        <div>
+          <button type="button" class="btn btn-line" data-inquiry="지원 문의">지원 문의 초안 요청하기 →</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- ============ 패널 4: 기업·발주 ============ -->
+<section class="panel" id="panel-partner" role="tabpanel" aria-labelledby="tab-partner" data-panel="partner" hidden>
+  <div class="wrap">
+
+    <header class="page-head">
+      <svg class="ribbon" viewBox="0 0 132 16" aria-hidden="true">
+        <polygon points="0,16 84,0 100,0 16,16" class="f-pink"/>
+        <polygon points="28,16 108,2 116,2 36,16" class="f-blue"/>
+        <polygon points="48,16 122,4 128,4 54,16" class="f-lime"/>
+      </svg>
+      <p class="page-org">무스 아카이브 (MOO'S ARCHIVE) · 제안서 근거일 2026-12-29</p>
+      <h2 class="page-title">기업·발주 <em class="hl-blue">파트너</em></h2>
+      <p class="page-lead">대학·공공기관·기업의 AI·AX 교육 발주와 AX FDE Field 협력기업 참여를 안내합니다.</p>
+      <svg class="page-art" viewBox="0 0 250 130" aria-hidden="true">
+        <polygon points="70,130 250,18 250,54 118,130" class="f-pink"/>
+        <polygon points="140,130 250,60 250,86 176,130" class="f-blue"/>
+        <polygon points="196,130 250,94 250,108 218,130" class="f-lime"/>
+      </svg>
+    </header>
+
+    <section class="block" aria-labelledby="s-p-1">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">01</span>
+        <div>
+          <h2 class="sec-title" id="s-p-1">교육 발주 안내</h2>
+          <p class="sec-lead">발주처가 AI·AX 교육을 발주하면, 무스 아카이브가 분야·일정·지역에 맞는 검증된 강사를 배치하고 교육 운영·평가까지 책임집니다.</p>
+        </div>
+      </div>
+      <div class="grid3">
+        <article class="card"><h3 class="mini-title">대학·공공기관·기업</h3><p style="font-size:14px;color:var(--muted)">분야별 검증된 강사를 한곳에서 배치받을 수 있어 강사 확보와 계약 부담이 줄어듭니다.</p></article>
+        <article class="card"><h3 class="mini-title">Field 협력기업</h3><p style="font-size:14px;color:var(--muted)">Hero Workflow 1건의 측정 가능한 개선과 재사용 가능한 Work Pack을 얻습니다.</p></article>
+        <article class="card"><h3 class="mini-title">수강생·생태계</h3><p style="font-size:14px;color:var(--muted)">Career Passport와 현장 증거로 검증된 Junior FDE 출발점을 만들고, 전략형·구현형 Pod 단위의 AX 전환 인력 공급 모델을 검증합니다.</p></article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-p-2">
+      <div class="sec-head">
+        <span class="sec-num pink" aria-hidden="true">02</span>
+        <div>
+          <h2 class="sec-title" id="s-p-2">Field 협력기업 이원화 모델</h2>
+          <p class="sec-lead">기업은 4주 만에 자기 업무 하나가 실제로 바뀌는 경험을 얻고, 수강생은 현장 증거를 남깁니다.</p>
+        </div>
+      </div>
+      <div class="grid2">
+        <article class="card mode-card">
+          <span class="mtag">사전 확보</span>
+          <h3>협력 기업 사전 확보</h3>
+          <p>개강 전에 협력 기업 풀을 먼저 확정합니다. Field 기업이 없어 과정이 멈추지 않도록 사전에 확보합니다.</p>
+        </article>
+        <article class="card mode-card">
+          <span class="mtag">소속 기업 투입</span>
+          <h3>수강생 소속 기업 투입</h3>
+          <p>수강생이 속한 기업의 업무를 Field 대상으로 엽니다. 소속 기업 투입에도 동일한 협약 조건을 적용합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="s-p-3">
+      <div class="sec-head">
+        <span class="sec-num lime" aria-hidden="true">03</span>
+        <div>
+          <h2 class="sec-title" id="s-p-3">Hero Workflow 공통 선정 기준</h2>
+          <p class="sec-lead">Field 4주의 대상 업무는 다음 네 가지를 모두 만족해야 합니다.</p>
+        </div>
+      </div>
+      <div class="grid2">
+        <article class="card crit"><span class="cn2" aria-hidden="true">1</span><h3>반복 빈도가 높은 업무</h3><p>반복 빈도가 높아야 개선 효과가 실제 사용으로 이어집니다.</p></article>
+        <article class="card crit"><span class="cn2" aria-hidden="true">2</span><h3>Baseline 측정이 가능한 업무</h3><p>Before/After를 같은 기준으로 비교할 수 있어야 합니다.</p></article>
+        <article class="card crit"><span class="cn2" aria-hidden="true">3</span><h3>현업 챔피언이 있는 업무</h3><p>현장에서 채택을 이끌 실사용자와 내부 챔피언이 함께합니다.</p></article>
+        <article class="card crit"><span class="cn2" aria-hidden="true">4</span><h3>데이터 접근 권한을 협약으로 보장</h3><p>데이터 접근 권한을 협약으로 보장할 수 있는 업무여야 합니다.</p></article>
+      </div>
+      <p class="note" style="margin-top:12px">세부 체크리스트(v2) 기준 — 반복 빈도 주 3회↑, W7 파일럿 실무자 2~5명과 내부 챔피언 1명, 처리 시간·오류율·재작업 건수 중 1개 이상 Baseline 확보, 샘플·비식별 데이터 W5 첫 주 내 제공 가능.</p>
+    </section>
+
+    <section class="block" aria-labelledby="s-p-4">
+      <div class="sec-head">
+        <span class="sec-num ink" aria-hidden="true">04</span>
+        <div>
+          <h2 class="sec-title" id="s-p-4">기업 협약 명시 사항 6가지</h2>
+        </div>
+      </div>
+      <ul class="pact">
+        <li><span class="pi">01</span>데이터 접근 범위</li>
+        <li><span class="pi">02</span>보안 조건</li>
+        <li><span class="pi">03</span>챔피언 지정</li>
+        <li><span class="pi">04</span>파일럿 기간</li>
+        <li><span class="pi">05</span>성과 측정 방식</li>
+        <li><span class="pi">06</span>산출물 귀속</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="s-p-5">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">05</span>
+        <div>
+          <h2 class="sec-title" id="s-p-5">향후 결정 사항</h2>
+          <p class="sec-lead">운영 전에 확정이 필요한 네 가지 항목입니다.</p>
+        </div>
+      </div>
+      <ul class="decide">
+        <li><span class="di" aria-hidden="true">1</span><div>Mission별 채점표 수치와 역량별 가중치<small>역량별 배점·가중치 확정</small></div></li>
+        <li><span class="di" aria-hidden="true">2</span><div>주차별 시간 배분<small>강의 20~30%와 실습·코칭 70~80%의 구체 편성</small></div></li>
+        <li><span class="di" aria-hidden="true">3</span><div>교육 자료 재사용·배포 조건</div></li>
+        <li><span class="di" aria-hidden="true">4</span><div>수강료·기업 협약 비용 모델</div></li>
+      </ul>
+    </section>
+
+    <div class="big-cta">
+      <div>
+        <h3>교육 발주·협력 문의</h3>
+        <p>강사 지원이나 기업 협업 문의 초안을 무스 아카이브 × AX FDE 맥락에 맞춰 바로 만들어 드립니다.</p>
+      </div>
+      <button type="button" class="btn btn-lime" data-inquiry="문의">문의 초안 요청하기 →</button>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <svg class="ribbon" viewBox="0 0 132 16" aria-hidden="true">
+      <polygon points="0,16 84,0 100,0 16,16" class="f-blue"/>
+      <polygon points="28,16 108,2 116,2 36,16" class="f-pink"/>
+      <polygon points="48,16 122,4 128,4 54,16" class="f-lime"/>
+    </svg>
+    <p class="foot-org">무스 아카이브 (MOO'S ARCHIVE)</p>
+    <p class="foot-meta">AI·AX 교육 운영 플랫폼 · 작성일 2027-01-01 · 제안서 근거일 2026-12-29</p>
+    <p class="foot-fine">본 안내는 강사 모집을 위한 것으로, 특정 사업의 배치를 보장하지 않습니다. 제출된 이력서와 실적 자료는 강사풀 등록과 사업 배치 검토에만 사용합니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- storage ---------- */
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){
+    try { if (v === null) { localStorage.removeItem(k); } else { localStorage.setItem(k, v); } } catch(e){}
+  }
+  function ssGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+  function ssSet(k, v){ try { sessionStorage.setItem(k, v); } catch(e){} }
+
+  /* ---------- tabs ---------- */
+  var TAB_NAMES = ['about', 'campus', 'instructor', 'partner'];
+  var tabs = $$('.tab');
+  var panels = $$('.panel');
+  function activateTab(name, opts){
+    opts = opts || {};
+    if (TAB_NAMES.indexOf(name) < 0) name = 'about';
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(p){ p.hidden = p.getAttribute('data-panel') !== name; });
+    if (!opts.silent) ssSet('moos_tab', name);
+    if (opts.focus){
+      tabs.forEach(function(t){ if (t.getAttribute('data-tab') === name) t.focus(); });
+    }
+    if (!opts.noScroll) window.scrollTo(0, 0);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ activateTab(t.getAttribute('data-tab')); });
+    t.addEventListener('keydown', function(e){
+      var idx = TAB_NAMES.indexOf(t.getAttribute('data-tab'));
+      if (e.key === 'ArrowRight'){ e.preventDefault(); activateTab(TAB_NAMES[(idx + 1) % TAB_NAMES.length], {focus:true}); }
+      else if (e.key === 'ArrowLeft'){ e.preventDefault(); activateTab(TAB_NAMES[(idx + TAB_NAMES.length - 1) % TAB_NAMES.length], {focus:true}); }
+      else if (e.key === 'Home'){ e.preventDefault(); activateTab(TAB_NAMES[0], {focus:true}); }
+      else if (e.key === 'End'){ e.preventDefault(); activateTab(TAB_NAMES[TAB_NAMES.length - 1], {focus:true}); }
+    });
+  });
+  $$('[data-goto]').forEach(function(el){
+    el.addEventListener('click', function(){ activateTab(el.getAttribute('data-goto')); });
+  });
+  var savedTab = ssGet('moos_tab');
+  activateTab(TAB_NAMES.indexOf(savedTab) >= 0 ? savedTab : 'about', {silent:true, noScroll:true});
+
+  /* ---------- journey accordion ---------- */
+  var stages = $$('.stage');
+  var railSteps = $$('.rail-step');
+  function setStage(id, scrollTo){
+    var found = false;
+    stages.forEach(function(st){
+      var on = st.id === 'stage-' + id;
+      if (on) found = true;
+      var head = $('.stage-head', st);
+      var body = $('.stage-body', st);
+      st.classList.toggle('open', on);
+      head.setAttribute('aria-expanded', on ? 'true' : 'false');
+      body.hidden = !on;
+    });
+    railSteps.forEach(function(r){
+      var on = r.getAttribute('data-stage') === id;
+      r.classList.toggle('on', on);
+      r.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (found && scrollTo){
+      var target = document.getElementById('stage-' + id);
+      var topEl = $('.top');
+      if (target){
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var y = target.getBoundingClientRect().top + window.pageYOffset - ((topEl ? topEl.offsetHeight : 60) + 12);
+        window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+  }
+  stages.forEach(function(st){
+    var head = $('.stage-head', st);
+    head.addEventListener('click', function(){
+      var id = st.id.replace('stage-', '');
+      if (head.getAttribute('aria-expanded') === 'true'){ setStage('', false); }
+      else { setStage(id, false); }
+    });
+  });
+  railSteps.forEach(function(r){
+    r.addEventListener('click', function(){ setStage(r.getAttribute('data-stage'), true); });
+  });
+  setStage('pre', false);
+
+  /* ---------- competency hexagon ---------- */
+  var LEVELS = [
+    'L1 이해',
+    'L2 지도하 수행 · AX Fellow',
+    'L3 독립 수행 · Junior FDE',
+    'L4 리드·재사용 · FDE 이상'
+  ];
+  var COMPS = [
+    {
+      name: '문제 정의',
+      desc: '인터뷰 설계와 업무 관찰로 공식 절차와 우회 경로를 구분하고, 시간·빈도·오류의 Baseline을 세웁니다. 증거 등급은 로그·실측 > 직접 관찰 > 인터뷰 진술 > 추정 순으로 둡니다.',
+      rubric: [
+        '요청 기능을 그대로 적음',
+        '인터뷰로 현상·병목을 구조화',
+        '증거 등급 기반 Baseline과 Hero Workflow 선정',
+        '대표·실무자 인식 차를 해소해 조직 핵심 과제로 재정의'
+      ]
+    },
+    {
+      name: '프로젝트 리더십',
+      desc: 'Scope 합의, 하지 않을 일 정하기(Non-scope), 이해관계자·위험 관리를 전 주차 Mission으로 훈련합니다. 요청 목록이 아니라 합의된 범위와 책임을 다룹니다.',
+      rubric: [
+        '일정·범위 구분 없음',
+        '템플릿으로 Scope·Non-scope 작성',
+        '거부권자 포함 합의 + RAID 로그 능동 갱신',
+        '범위 확장(Scope Creep)을 지표 근거로 방어·조정'
+      ]
+    },
+    {
+      name: '솔루션 구현',
+      desc: 'AI Coding Agent로 Repo·API·DB를 다루고 디버깅·배포합니다. 계산·권한·검증·상태변경은 코드, 비정형 해석·초안은 LLM, 고위험 확정은 사람이 맡는 판단 경계를 구현합니다.',
+      rubric: [
+        '정상 입력 1건 실행만 확인',
+        '가이드 따라 v0·API·DB 연결',
+        '코드/LLM 경계 구현 + 디버깅·배포·롤백 시연',
+        '실패 모드 예방 아키텍처 + 타 Pod 표준 패턴화'
+      ]
+    },
+    {
+      name: '평가·거버넌스',
+      desc: 'Eval을 설계하고 권한·감사기록·Fallback·보안을 갖춥니다. 모든 역량을 하나의 증거 기반 채점표로 평가하며, 각 축의 관찰 가능한 증거를 같은 4점 척도로 환산합니다.',
+      rubric: [
+        '감각·체감으로 품질 판단',
+        '기본 테스트 케이스·승인 지점 작성',
+        '20건↑ Eval Set + Fallback·권한·감사기록 구현',
+        '자동 회귀 Eval 파이프라인·정책 기준 수립'
+      ]
+    },
+    {
+      name: '채택과 전환',
+      desc: '실사용자 2~5명으로 파일럿을 운영하고, 저항 원인을 신뢰·흐름·가치로 분류해 처방합니다. Before/After를 동일 측정법으로 입증하고 내부 챔피언을 세웁니다.',
+      rubric: [
+        '만족도 설문으로 채택 판정',
+        '파일럿 로그 수집 및 저항 분류',
+        '저항 3분류 처방 + 3영업일↑ 실사용 Before/After 입증',
+        '내부 챔피언이 팀 내 자율 확산하도록 구조 설계'
+      ]
+    },
+    {
+      name: '제품화',
+      desc: '재사용 코어·설정 영역·고객 고유의 3계층으로 분리하고, 타 팀이 다시 설치해 쓸 수 있는 Work Pack 6종을 패키징합니다.',
+      rubric: [
+        '일회성 코드·메모만 남김',
+        '재사용/고객 고유 구분 초안',
+        '6종 Work Pack 완성 + 타 팀 재현 성공',
+        '다수 고객 대응 Config 표준화·템플릿 라이브러리화'
+      ]
+    }
+  ];
+  var hexNodes = $$('.hex-node');
+  var compChips = $$('.comp-chip');
+  var compName = $('#comp-name');
+  var compDesc = $('#comp-desc');
+  var compRubric = $('#comp-rubric');
+  function selectComp(i){
+    i = Number(i) || 0;
+    var c = COMPS[i];
+    if (!c) return;
+    hexNodes.forEach(function(n){ n.setAttribute('aria-pressed', Number(n.getAttribute('data-comp')) === i ? 'true' : 'false'); });
+    compChips.forEach(function(ch){ ch.setAttribute('aria-pressed', Number(ch.getAttribute('data-comp')) === i ? 'true' : 'false'); });
+    compName.textContent = c.name;
+    compDesc.textContent = c.desc;
+    compRubric.textContent = '';
+    c.rubric.forEach(function(text, idx){
+      var li = document.createElement('li');
+      var lv = document.createElement('span');
+      lv.className = 'lv';
+      lv.textContent = LEVELS[idx];
+      var rv = document.createElement('span');
+      rv.className = 'rv';
+      rv.textContent = text;
+      li.appendChild(lv);
+      li.appendChild(rv);
+      compRubric.appendChild(li);
+    });
+  }
+  hexNodes.concat(compChips).forEach(function(el){
+    var idx = el.getAttribute('data-comp');
+    el.addEventListener('click', function(){ selectComp(idx); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+        e.preventDefault();
+        selectComp(idx);
+      }
+    });
+  });
+  selectComp(0);
+
+  /* ---------- instructor fields + checklist (individual localStorage keys) ---------- */
+  var fieldChips = $$('.field-chip');
+  var fieldCount = $('#field-count');
+  var ckFields = $('#ck-fields');
+  var nameInput = $('#ck-name');
+  var radios = $$('input[name="ck-type"]');
+  var resumeEl = $('#ck-resume');
+  var portfolioEl = $('#ck-portfolio');
+  var scheduleEl = $('#ck-schedule');
+  var ckBar = $('#ck-bar');
+  var ckProgress = $('#ck-progress');
+  var ckCount = $('#ck-count');
+
+  function selectedFieldNames(){
+    return fieldChips.filter(function(c){ return c.getAttribute('aria-pressed') === 'true'; })
+                     .map(function(c){ return c.getAttribute('data-label'); });
+  }
+  function refreshChecklist(){
+    var names = selectedFieldNames();
+    if (fieldCount) fieldCount.textContent = names.length ? ('관심 분야 ' + names.length + '개 선택됨') : '관심 분야 선택';
+    if (ckFields) ckFields.textContent = names.length ? names.join(', ') : '아직 선택하지 않음';
+    var nameVal = (nameInput.value || '').trim();
+    var typeVal = '';
+    radios.forEach(function(r){ if (r.checked) typeVal = r.value; });
+    var flags = [
+      nameVal.length > 0,
+      names.length > 0,
+      typeVal !== '',
+      resumeEl.checked,
+      portfolioEl.checked,
+      scheduleEl.checked
+    ];
+    var done = 0;
+    flags.forEach(function(f){ if (f) done += 1; });
+    var pct = Math.round(done / flags.length * 100);
+    if (ckBar) ckBar.style.width = pct + '%';
+    if (ckProgress){
+      ckProgress.setAttribute('aria-valuenow', String(done));
+      ckProgress.setAttribute('aria-valuetext', '준비 ' + done + ' / ' + flags.length);
+    }
+    if (ckCount) ckCount.textContent = '준비 ' + done + ' / ' + flags.length;
+  }
+
+  fieldChips.forEach(function(c){
+    var fieldId = c.getAttribute('data-field');
+    var key = 'moos_field_' + fieldId;
+    if (lsGet(key) === '1') c.setAttribute('aria-pressed', 'true');
+    else c.setAttribute('aria-pressed', 'false');
+    c.addEventListener('click', function(){
+      var on = c.getAttribute('aria-pressed') !== 'true';
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      lsSet(key, on ? '1' : null);
+      refreshChecklist();
+    });
+  });
+
+  var savedName = lsGet('moos_ck_name');
+  if (savedName !== null && savedName !== undefined) nameInput.value = savedName;
+  nameInput.addEventListener('input', function(){
+    lsSet('moos_ck_name', nameInput.value);
+    refreshChecklist();
+  });
+
+  var savedType = lsGet('moos_ck_type');
+  radios.forEach(function(r){
+    if (savedType && r.value === savedType) r.checked = true;
+    r.addEventListener('change', function(){
+      if (r.checked){
+        lsSet('moos_ck_type', r.value);
+        refreshChecklist();
+      }
+    });
+  });
+
+  [
+    [resumeEl, 'moos_ck_resume'],
+    [portfolioEl, 'moos_ck_portfolio'],
+    [scheduleEl, 'moos_ck_schedule']
+  ].forEach(function(pair){
+    var el = pair[0];
+    var key = pair[1];
+    if (lsGet(key) === '1') el.checked = true;
+    el.addEventListener('change', function(){
+      lsSet(key, el.checked ? '1' : null);
+      refreshChecklist();
+    });
+  });
+
+  refreshChecklist();
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var toast = document.createElement('div');
+  toast.className = 'moos-toast';
+  toast.setAttribute('role','status');
+  toast.setAttribute('aria-live','polite');
+  document.body.appendChild(toast);
+  var timer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+  }
+  var buttons = document.querySelectorAll('[data-inquiry]');
+  for (var i = 0; i < buttons.length; i++){
+    buttons[i].addEventListener('click', function(){
+      showToast('문의 채널(이메일·구글폼 등) 연결 준비 중입니다.');
+    });
+  }
+})();
+</script>
+</body>
+</html>
