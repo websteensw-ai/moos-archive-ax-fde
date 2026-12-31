@@ -2126,7 +2126,7 @@ svg{display:block;max-width:100%}
   }
   function poolTags(dd){ return $$('.tag', dd).map(function(t){ return t.textContent.trim(); }); }
   var POOL_DATA = poolCards.map(function(card, idx){
-    var item = { idx: idx, kind: card.getAttribute('data-pool-kind') || 'practice', code: '', badge: '', domain: '', skills: [], tools: [], background: '', engagement: '', certs: '', status: POOL_STATUS_KEY };
+    var item = { idx: idx, el: card, kind: card.getAttribute('data-pool-kind') || 'practice', code: '', badge: '', domain: '', skills: [], tools: [], background: '', engagement: '', certs: '', status: POOL_STATUS_KEY };
     var codeEl = $('.pool-code', card);
     var badgeEl = $('.pool-badge', card);
     var titleEl = $('.pool-title', card);
