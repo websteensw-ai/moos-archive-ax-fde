@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#fbfaf7"/>
+<path d="M-80 520 L760 -80 L900 -80 L60 520 Z" fill="#1463ff" opacity="0.92"/>
+<path d="M260 700 L1080 40 L1180 40 L360 700 Z" fill="#ff2ba6" opacity="0.9"/>
+<path d="M620 700 L1280 210 L1280 330 L760 700 Z" fill="#8dff00"/>
+<rect x="72" y="72" width="760" height="486" rx="28" fill="#ffffff" stroke="#0f1117" stroke-width="4"/>
+<text x="112" y="158" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#1463ff">MOO'S ARCHIVE × AX FDE</text>
+<text x="112" y="252" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#0f1117">무스 아카이브</text>
+<text x="112" y="338" font-family="Arial, sans-serif" font-size="54" font-weight="800" fill="#0f1117">AI·AX 교육 운영 플랫폼</text>
+<text x="112" y="422" font-family="Arial, sans-serif" font-size="32" fill="#4f5565">교육 수요와 검증된 강사를 연결합니다</text>
+<text x="112" y="478" font-family="Arial, sans-serif" font-size="28" fill="#4f5565">FDE 육성 · 강사 모집 · 기업·발주 파트너</text>
+</svg>
