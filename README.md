@@ -24,10 +24,11 @@
 - 홈 푸터의 소개·FAQ·llms.txt·sitemap 링크를 자동 업데이트 때도 지우지 않습니다.
 - 가짜 통계·이메일·전화번호를 만들지 않습니다.
 - "단, 민간자격 등록 전에는 등록·공인 관련 표기를 하지 않습니다." 문구는 원문 그대로 유지합니다.
-- 문의 채널이 정해지면 `index.html`의 `[data-inquiry]` 버튼 두 곳과 소개·FAQ·llms.txt의 문의 안내를 실제 이메일·구글폼·오픈채팅 링크로 함께 바꿉니다.
+- 강사 지원·교육 발주 문의는 Google 폼(`https://docs.google.com/forms/d/e/1FAIpQLScckSbtWKeIIDn4fXpXu5v5t8-8LbjU3Xd2_-7vaNYgNsIwpg/viewform`)으로 접수하며, 홈·소개·FAQ·llms.txt의 문의 안내를 이 링크로 통일합니다.
+- 공식 블로그는 `무스 아카이브 블로그`(https://evangelistmoo.tistory.com/, AX FDE·금융·경제)이며, 홈 소개 탭 하단 카드와 푸터·소개·FAQ·llms.txt에서 링크합니다.
 
 ## 2027-01-01 기준 안내
 
 - 원본 미니앱 `mini-apps/moos-archive-ax-fde/index.html`을 복사해 외부 웹용으로 다듬은 배포본입니다.
-- 외부 웹에서는 `prompt:` 링크가 동작하지 않아, 강사 지원·문의 버튼은 클릭 시 "문의 채널(이메일·구글폼 등) 연결 준비 중입니다." 안내를 띄웁니다. 문의 채널은 아직 연결되어 있지 않습니다.
+- 외부 웹에서는 `prompt:` 링크가 동작하지 않아, 강사 지원·문의 버튼은 Google 폼 링크로 연결합니다.
 - 자체 도메인 `axfde.com`이 GitHub Pages에 연결되어 있어, 루트의 `robots.txt`·`sitemap.xml`이 `https://axfde.com/` 기준으로 제공됩니다. 검색엔진에는 `https://axfde.com/sitemap.xml`을 제출합니다.
