@@ -2203,6 +2203,7 @@ svg{display:block;max-width:100%}
     var list = poolFiltered();
     var total = POOL_DATA.length;
     var showing = list.length;
+    POOL_DATA.forEach(function(item){ if (item.el) item.el.hidden = list.indexOf(item) < 0; });
     var isGrid = poolState.view === 'grid';
     if (poolCountEl) poolCountEl.textContent = (LANG === 'en' ? 'Showing: ' : '표시: ') + showing + ' / ' + total;
     if (poolGridEl) poolGridEl.hidden = isGrid;
