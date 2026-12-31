@@ -154,9 +154,9 @@ svg{display:block;max-width:100%}
 .lang-btn:active{transform:scale(.95)}
 .lang-btn[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
 .lang-sep{width:1px;height:18px;flex:none;background:var(--line)}
-.tabs{grid-column:1 / -1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0}
+.tabs{grid-column:1 / -1;grid-row:2;display:flex;gap:4px;min-width:0}
 .tab{
-  min-height:44px;min-width:0;padding:0 4px;border:0;border-radius:12px;
+  flex:1 1 auto;min-height:44px;min-width:0;padding:0 3px;border:0;border-radius:12px;
   background:var(--fill);color:var(--ink);
   font-size:clamp(12.5px,3.6vw,14.5px);font-weight:700;white-space:nowrap;
   transition:transform .12s ease-out;
@@ -167,12 +167,15 @@ svg{display:block;max-width:100%}
 .tab[data-tab="campus"][aria-selected="true"]{background:var(--pink);color:var(--on-pink)}
 .tab[data-tab="instructor"][aria-selected="true"]{background:var(--lime);color:var(--on-lime)}
 .tab[data-tab="partner"][aria-selected="true"]{background:var(--ink);color:var(--on-ink)}
+@media (max-width:859px){
+  html[lang="en"] .tab{font-size:clamp(11px,3.2vw,13.5px);letter-spacing:-.01em}
+}
 @media (min-width:860px){
   .top-in{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 18px;gap:16px}
   .brand{grid-column:1;grid-row:1;align-self:center;min-height:44px}
   .tabs{grid-column:2;grid-row:1;display:flex;gap:8px;justify-content:center;min-width:0}
   .lang{grid-column:3;grid-row:1}
-  .tab{padding:0 18px;min-width:92px;font-size:15px}
+  .tab{flex:0 1 auto;padding:0 18px;min-width:92px;font-size:15px}
 }
 
 /* ---------- shared bits ---------- */
