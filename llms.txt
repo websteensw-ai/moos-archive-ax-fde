@@ -17,6 +17,8 @@
 - [홈](https://axfde.com/): 플랫폼 소개, FDE 육성, 강사 모집, 기업·발주 안내
 - [소개](https://axfde.com/about.html): AXFDE 소개, FDE 육성 과정 안내
 - [자주 묻는 질문](https://axfde.com/faq.html): 과정, 강사 모집, 기업·발주, 자격 안내 Q&A
+- [직무체험](https://axfde.com/job/): 직무체험 샘플
+- [현장 용어집](https://axfde.com/glossary/): ERP·현장 용어 샘플
 - [연려실기 블로그](https://evangelistmoo.tistory.com/): AX FDE·금융·경제 현장 인사이트와 아티클을 매일 발행하는 공식 블로그
 
 ## AX FDE 육성 과정
@@ -34,6 +36,12 @@
 - 절차: 지원 접수 → 서류 검토 → 면담 → 강사풀 등록 → 사업 배치
 - 강사비: 사업 조건에 따라 협의해 정합니다.
 - 문의 채널: 강사 지원 및 교육·FDE 발주 문의는 온라인 접수 폼(https://docs.google.com/forms/d/e/1FAIpQLScckSbtWKeIIDn4fXpXu5v5t8-8LbjU3Xd2_-7vaNYgNsIwpg/viewform)으로 접수합니다.
+
+## 2027년 AX 교육의 기준
+
+- 모두의 AI 무료화 이후 가치는 기관별 워크플로우 설계, 상담·민원 응대의 안전장치, 현장 운용 데이터 축적에서 생깁니다.
+- AXFDE 교육은 프롬프트 사용법이 아니라 업무가 달라졌는지를 숫자로 남기고, 교육 후 현업 정착을 Follow-up으로 점검합니다.
+- 차별점은 공공·교육·고용 도메인 깊이와 교육에서 앱·로봇·콘텐츠로 이어지는 연결입니다. Glean의 내부 데이터 연결·검색, Harvey의 도메인 특화·전문가 신뢰는 벤치마크로만 참고합니다.
 
 ## 자격 안내
 
