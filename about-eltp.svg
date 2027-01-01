@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" role="img" aria-labelledby="t d">
+<title id="t">ELTP 흐름</title><desc id="d">Extract 추출, Load 적재, Transform 변환, Publish 제공의 네 단계</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset="1" stop-color="#312E81"/></linearGradient></defs>
+<rect width="880" height="360" rx="24" fill="url(#g)"/>
+<g font-family="Pretendard, Apple SD Gothic Neo, sans-serif" text-anchor="middle">
+<text x="440" y="52" font-size="25" font-weight="900" fill="#fff">ELTP — 현장 자료를 쓸 수 있게</text>
+<g>
+<rect x="34" y="96" width="184" height="170" rx="18" fill="#fff"/><text x="126" y="142" font-size="34" font-weight="900" fill="#2563EB">E</text><text x="126" y="178" font-size="20" font-weight="800" fill="#1E293B">Extract · 추출</text><text x="126" y="214" font-size="16" fill="#475569">승인 범위에서</text><text x="126" y="240" font-size="16" fill="#475569">용어·업무 선별</text>
+<rect x="246" y="96" width="184" height="170" rx="18" fill="#fff"/><text x="338" y="142" font-size="34" font-weight="900" fill="#4F46E5">L</text><text x="338" y="178" font-size="20" font-weight="800" fill="#1E293B">Load · 적재</text><text x="338" y="214" font-size="16" fill="#475569">정해진 공간에</text><text x="338" y="240" font-size="16" fill="#475569">자료 모으기</text>
+<rect x="458" y="96" width="184" height="170" rx="18" fill="#fff"/><text x="550" y="142" font-size="34" font-weight="900" fill="#7C3AED">T</text><text x="550" y="178" font-size="20" font-weight="800" fill="#1E293B">Transform · 변환</text><text x="550" y="214" font-size="16" fill="#475569">현장 용어와</text><text x="550" y="240" font-size="16" fill="#475569">ERP 용어 대응</text>
+<rect x="670" y="96" width="184" height="170" rx="18" fill="#EEF2FF"/><text x="762" y="142" font-size="34" font-weight="900" fill="#1D4ED8">P</text><text x="762" y="178" font-size="20" font-weight="800" fill="#1E293B">Publish · 제공</text><text x="762" y="214" font-size="16" fill="#475569">용어집·교육·</text><text x="762" y="240" font-size="16" fill="#475569">대시보드로 활용</text>
+</g>
+<g stroke="#A5B4FC" stroke-width="4" fill="none" stroke-linecap="round"><path d="M222 181h16M434 181h16M646 181h16"/></g>
+<text x="440" y="318" font-size="16" fill="#C7D2FE">개인정보와 내부정보 보호를 우선합니다</text>
+</g></svg>

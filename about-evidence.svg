@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-labelledby="t d">
+<title id="t">현장 증거 확인 흐름</title><desc id="d">교육 전 측정, 현장 적용 실습, 전후 변화 확인, 후속 점검으로 이어지는 흐름</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F3FF"/><stop offset="1" stop-color="#EFF6FF"/></linearGradient></defs>
+<rect width="880" height="340" rx="24" fill="url(#g)"/>
+<g font-family="Pretendard, Apple SD Gothic Neo, sans-serif" text-anchor="middle">
+<text x="440" y="50" font-size="24" font-weight="800" fill="#1E293B">배운 것을 현장 증거로 남깁니다</text>
+<g font-size="19" font-weight="800" fill="#1E293B">
+<circle cx="130" cy="150" r="62" fill="#fff" stroke="#C7D2FE" stroke-width="3"/><text x="130" y="142">교육 전</text><text x="130" y="172">측정</text>
+<circle cx="338" cy="150" r="62" fill="#fff" stroke="#C7D2FE" stroke-width="3"/><text x="338" y="142">현장 적용</text><text x="338" y="172">실습</text>
+<circle cx="546" cy="150" r="62" fill="#4F46E5"/><text x="546" y="142" fill="#fff">전후 변화</text><text x="546" y="172" fill="#E0E7FF">확인</text>
+<circle cx="754" cy="150" r="62" fill="#1E293B"/><text x="754" y="142" fill="#fff">후속</text><text x="754" y="172" fill="#CBD5E1">점검</text>
+</g>
+<g stroke="#4F46E5" stroke-width="4" fill="none" stroke-linecap="round"><path d="M198 150h66M406 150h66M614 150h66"/></g>
+<g fill="#4F46E5"><path d="M264 150l-12-8v16zM472 150l-12-8v16zM680 150l-12-8v16z"/></g>
+<text x="440" y="282" font-size="17" fill="#475569">교육 전후의 변화는 숫자와 기록을 바탕으로 확인하고자 합니다</text>
+</g></svg>

@@ -101,6 +101,14 @@ h1{background:linear-gradient(135deg,#1E293B 35%,#3730A3 100%);-webkit-backgroun
 summary{min-height:44px;display:flex;align-items:center}
 footer{border-top-color:rgba(255,255,255,.72)}
 :focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
+
+.visual{margin:28px 0}
+.visual img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 16px 38px rgba(67,56,202,.12)}
+.visual figcaption{margin-top:10px;color:var(--muted);font-size:14px;text-align:center}
+.eltp-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:18px 0;padding:0;list-style:none}
+.eltp-steps li{background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.58));border:1px solid rgba(255,255,255,.82);border-radius:18px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 12px 28px rgba(67,56,202,.08)}
+.eltp-steps strong{display:block;color:var(--navy);font-size:17px;margin-bottom:6px}
+.eltp-steps span{color:var(--muted);font-size:15px}
 @media (max-width:640px){main{padding:22px 16px 60px}nav{gap:8px;border-radius:20px}nav a{padding:8px 13px}}
 @media (prefers-contrast:more){nav,.card,details{background:#fff;border-color:#94A3B8;-webkit-backdrop-filter:none;backdrop-filter:none}h1{background:none;-webkit-text-fill-color:currentColor}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav,.card,details{background:rgba(255,255,255,.95)}}
@@ -120,8 +128,20 @@ footer{border-top-color:rgba(255,255,255,.72)}
 <p class="lead">AXFDE는 대학·공공기관·기업의 AI·AX 교육 수요와 검증된 강사를 연결하는 교육 운영 플랫폼입니다.</p>
 <p>발주처가 AI·AX 교육을 발주하면 AXFDE가 적합한 강사를 배치하고 교육 운영·평가까지 책임집니다. 강사는 영업과 수주 부담 없이 교육 실행에 집중할 수 있고, 한 번 검증된 강사는 다음 사업에도 이어서 배치될 수 있습니다.</p>
 
+<figure class="visual"><img src="about-connect.svg" alt="교육 대상인 대학·공공기관·기업이 AXFDE를 통해 강사와 FDE, 현장 워크플로우로 이어지는 연결 구조" width="880" height="340" loading="eager"><figcaption>교육 수요 확인부터 현장 적용과 전후 변화 확인까지 이어지는 AXFDE의 연결 구조입니다.</figcaption></figure>
 <h2>AX FDE란 무엇인가요?</h2>
 <p>AX FDE는 조직의 실제 업무 문제를 정의하고, AI·자동화 솔루션을 구현해 현장에 채택되도록 돕는 실행형 인재를 뜻합니다. AXFDE의 FDE 육성 과정은 강의 지식만 확인하지 않고, 실제 기업의 핵심 업무 흐름인 Hero Workflow 하나를 바꿔본 증거를 만드는 데 초점을 둡니다.</p>
+
+<h2>현장 자료를 쓸 수 있게: ELTP</h2>
+<p>ELTP(Extract·Load·Transform·Publish)는 자료를 추출하고, 적재하고, 변환해, 사용할 수 있게 제공하는 흐름입니다. AXFDE는 이 흐름을 현장 업무를 정리하는 학습 틀로 활용합니다. 자료는 기관이 승인한 범위에서 다루며, 개인정보와 내부정보 보호를 우선합니다.</p>
+<figure class="visual"><img src="about-eltp.svg" alt="ELTP 네 단계: Extract 추출, Load 적재, Transform 변환, Publish 제공" width="880" height="360" loading="lazy"><figcaption>ELTP는 현장 용어와 업무 자료를 교육과 현장 활용으로 잇는 정리 흐름입니다.</figcaption></figure>
+<ol class="eltp-steps">
+<li><strong>E · Extract(추출)</strong><span>승인 범위에서 업무에 필요한 용어와 자료를 골라냅니다.</span></li>
+<li><strong>L · Load(적재)</strong><span>골라낸 자료를 정해진 저장 공간에 모읍니다.</span></li>
+<li><strong>T · Transform(변환)</strong><span>표현과 형식을 정리하고 현장 용어와 ERP 용어의 대응 관계를 맞춰 봅니다.</span></li>
+<li><strong>P · Publish(제공)</strong><span>용어집·교육·대시보드처럼 현장에서 사용할 수 있는 형태로 제공합니다.</span></li>
+</ol>
+<p>이 흐름은 <a href="/glossary/">현장 용어집</a>에서 현장 용어와 ERP 용어를 연결해 보는 방식과도 이어집니다.</p>
 
 <h2>2027년, AX 교육의 기준이 바뀝니다</h2>
 <p>2027년 공공 AI 실행이 본격화되고 모두의 AI가 무료로 열리는 시대에는, 도구 사용법을 아는 것만으로는 부족합니다. 가치는 각 기관의 실제 워크플로우에 AI를 안전하게 얹고, 상담·민원 응대의 안전장치를 갖추고, 현장 운용 데이터를 쌓아 다음 개선으로 잇는 지점에서 생깁니다.</p>
@@ -151,6 +171,7 @@ footer{border-top-color:rgba(255,255,255,.72)}
 <h2>강사 모집 분야</h2>
 <p>생성형 AI 활용, AI Agent 구축·실습, 업무 자동화, 바이브코딩, 풀스택·앱 개발, 제조 AI·스마트팩토리, 데이터 분석, 공공 AI서비스 기획, 디지털 전환 교육 등 AI·AX 교육 관련 분야의 강사를 모집합니다. 시니어 강사와 실무 강사 모두 지원할 수 있습니다.</p>
 
+<figure class="visual"><img src="about-evidence.svg" alt="교육 전 측정, 현장 적용 실습, 전후 변화 확인, 후속 점검으로 이어지는 현장 증거 흐름" width="880" height="340" loading="lazy"><figcaption>교육 전후의 변화는 숫자와 기록을 바탕으로 확인하고자 합니다.</figcaption></figure>
 <h2>평가와 자격 안내</h2>
 <p>AX FDE 과정은 문제 정의, 프로젝트 리더십, 솔루션 구현, 평가·거버넌스, 채택과 전환, 제품화의 여섯 역량을 봅니다. 현장 증거(Field Evidence) 기반의 AX FDE 자격증 체계를 설계 중입니다. 단, 민간자격 등록 전에는 등록·공인 관련 표기를 하지 않습니다.</p>
 
