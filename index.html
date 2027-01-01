@@ -36,6 +36,7 @@
       "name": "AXFDE",
       "alternateName": "AX Forward Deployed Engineer",
       "url": "https://axfde.com/",
+      "logo": "https://axfde.com/logo.svg",
       "description": "대학·공공기관·기업의 AI·AX 교육 수요와 검증된 강사를 연결하고 교육 운영·평가를 담당하는 플랫폼",
       "sameAs": ["https://evangelistmoo.tistory.com/"]
     },
@@ -134,6 +135,7 @@ svg{display:block;max-width:100%}
 .top-in{max-width:1060px;margin:0 auto;padding:8px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;min-width:0}
 .brand{display:inline-flex;align-items:center;gap:10px;justify-self:start;min-width:0;min-height:44px;padding:0;border:0;background:none;color:var(--ink);text-align:left}
 .brand svg{width:32px;height:32px;flex:none;filter:drop-shadow(0 5px 12px rgba(79,70,229,.28))}
+.brand .brand-logo{height:42px;width:auto;max-width:min(46vw,170px);object-fit:contain;border-radius:10px;display:block;box-shadow:0 8px 20px rgba(15,23,42,.28)}
 .brand .b-name{font-size:20px;font-weight:800;line-height:1;letter-spacing:.02em;white-space:nowrap;color:var(--ink)}
 .lang{display:inline-flex;align-items:center;justify-self:end;flex:none;border:1px solid rgba(255,255,255,.88);border-radius:999px;background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 4px 12px rgba(67,56,202,.08);overflow:hidden}
 .lang-btn{min-width:46px;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:14px;font-weight:700;line-height:1;letter-spacing:.04em;transition:background .15s ease-out,color .15s ease-out}
@@ -707,8 +709,7 @@ body::before{background:
 <header class="top">
   <div class="top-in">
     <button class="brand" type="button" data-goto="about" aria-label="AXFDE — 소개로">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="axfde-logo-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#axfde-logo-grad)"/><path d="M9 23 L16 9 L23 23 M11.7 18.2 H20.3" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="b-name">AXFDE</span>
+      <img class="brand-logo" src="logo.svg" alt="AXFDE" width="145" height="42">
     </button>
     <div class="lang" role="group" aria-label="Language">
       <button class="lang-btn" type="button" data-lang="ko" aria-pressed="true">KO</button>
