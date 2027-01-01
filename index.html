@@ -587,7 +587,15 @@ main:focus{outline:none}
 @media (max-width:900px){.blog-posts{grid-template-columns:1fr;gap:20px}}
 
 /* External menu link matching .tab exactly (single-row scroll on narrow mobile) */
-.nav-row{grid-column:1 / -1;grid-row:2;display:flex;align-items:stretch;gap:4px;min-width:0;border-top:1px solid var(--line-soft);padding-top:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-row{grid-column:1 / -1;grid-row:2;display:flex;align-items:stretch;gap:4px;min-width:0;border-top:1px solid var(--line-soft);padding-top:4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-row .tab,.nav-row .tab-link{scroll-snap-align:start;min-height:48px}
+@media (max-width:767px){
+  .nav-row{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 88%,transparent 100%);padding-right:24px}
+}
+.pool-table tbody tr{transition:background-color .12s ease-out}
+.pool-table tbody tr:hover{background:#F4F6F9}
+.pool-table th,.pool-table td{font-variant-numeric:tabular-nums}
+.pool-filter,.pool-tab,.pill-btn{min-height:44px}
 .nav-row::-webkit-scrollbar{display:none}
 .nav-row .tabs{border-top:0;padding-top:0;flex:0 0 auto;display:flex;gap:4px}
 .nav-row .tab{flex:0 0 auto;padding:0 10px}
